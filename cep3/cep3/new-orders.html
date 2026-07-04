@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Orders - Nursery Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/receipt.css">
+</head>
+<body>
+    <div class="header">
+        <div class="header-top">
+            <div class="logo"><a href="index.html" style="text-decoration: none; color: inherit;">Shinde<span>Nursary</span></a></div>
+            <div class="header-icons">
+                <a href="landing.html" class="user" style="text-decoration: none; color: inherit;">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </a>
+            </div>
+        </div>
+    </div>
+    <main>
+        <div id="new-orders" class="orders-section" style="display: block;">
+            <div class="section-header">
+                <div class="section-header-content">
+                    <h2><i class="fas fa-file-invoice"></i> Generate Receipt</h2>
+                    <p>Fill in the details to create a new order receipt.</p>
+                </div>
+                <a href="dashboard.html" class="btn btn-outline back-to-dashboard">
+                    <i class="fas fa-arrow-left"></i> Back to Dashboard
+                </a>
+            </div>
+
+            <!-- Receipt Generator Form -->
+            <div class="form-container" id="receipt-form-container">
+                <form class="plant-form" id="receiptForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="customerName">Customer Name *</label>
+                            <input type="text" id="customerName" required placeholder="e.g., Rajesh Kumar">
+                        </div>
+                    </div>
+
+                    <hr>
+
+                    <h4>Products</h4>
+                    <div id="product-items">
+                        <div class="form-row product-item">
+                            <div class="form-group">
+                                <label>Plant Name</label>
+                                <input type="text" class="plant-name" placeholder="e.g., Red Rose">
+                            </div>
+                            <div class="form-group">
+                                <label>Quantity</label>
+                                <input type="number" class="plant-quantity" placeholder="e.g., 2" min="1">
+                            </div>
+                            <div class="form-group">
+                                <label>Price (₹)</label>
+                                <input type="number" class="plant-price" placeholder="e.g., 299.00" min="0">
+                            </div>
+                            <button type="button" class="btn btn-sm btn-danger remove-item-btn" style="align-self: end;">Remove</button>
+                        </div>
+                    </div>
+                    <button type="button" id="add-item-btn" class="btn btn-outline">+ Add Another Product</button>
+
+                    <hr>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="discount">Discount (%)</label>
+                            <input type="number" id="discount" placeholder="e.g., 10" min="0" value="0">
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-cogs"></i> Generate Receipt
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Generated Receipt (Initially Hidden) -->
+            <div id="generated-receipt-container" style="display: none;"></div>
+
+        </div>
+    </main>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.9.2/html2pdf.bundle.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const addItemBtn = document.getElementById('add-item-btn');
+            const productItemsContainer = document.getElementById('product-items');
+            const receiptForm = document.getElementById('receiptForm');
+            const generatedReceiptContainer = document.getElementById('generated-receipt-container');
+
+            // Add new product item row
+            addItemBtn.addEventListener('click', () => {
+                const newItem = document.createElement('div');
+                newItem.className = 'form-row product-item';
+                newItem.innerHTML = `
+                    <div class="form-group">
+                        <label>Plant Name</label>
+                        <input type="text" class="plant-name" placeholder="e.g., Red Rose">
+                    </div>
+                    <div class="form-group">
+                        <label>Quantity</label>
+                        <input type="number" class="plant-quantity" placeholder="e.g., 2" min="1">
+                    </div>
+                    <div class="form-group">
+                        <label>Price (₹)</label>
+                        <input type="number" class="plant-price" placeholder="e.g., 299.00" min="0">
+                    </div>
+                    <button type="button" class="btn btn-sm btn-danger remove-item-btn" style="align-self: end;">Remove</button>
+                `;
+                productItemsContainer.appendChild(newItem);
+            });
+
+            // Remove product item row
+            productItemsContainer.addEventListener('click', (e) => {
+                if (e.target.classList.contains('remove-item-btn')) {
+                    e.target.closest('.product-item').remove();
+                }
+            });
+
+            // Handle form submission to generate receipt
+            receiptForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                generateReceipt();
+            });
+
+            function generateReceipt() {
+                const customerName = document.getElementById('customerName').value;
+                const discount = parseFloat(document.getElementById('discount').value) || 0;
+                const productItems = document.querySelectorAll('.product-item');
+                const orderId = `ORD-${Date.now()}`;
+                const today = new Date().toLocaleDateString('en-GB');
+
+                let subtotal = 0;
+                let itemsHtml = '';
+
+                productItems.forEach(item => {
+                    const name = item.querySelector('.plant-name').value;
+                    const quantity = parseInt(item.querySelector('.plant-quantity').value) || 0;
+                    const price = parseFloat(item.querySelector('.plant-price').value) || 0;
+                    const total = quantity * price;
+                    subtotal += total;
+
+                    if (name && quantity > 0 && price > 0) {
+                        itemsHtml += `
+                            <tr>
+                                <td>${name}</td>
+                                <td>${quantity}</td>
+                                <td>₹${price.toFixed(2)}</td>
+                                <td>₹${total.toFixed(2)}</td>
+                            </tr>
+                        `;
+                    }
+                });
+
+                const discountAmount = (subtotal * discount) / 100;
+                const grandTotal = subtotal - discountAmount;
+
+                const receiptHtml = `
+                    <div class="receipt-container" id="${orderId}">
+                        <div class="receipt-header">
+                            <div class="logo">Shinde<span>Nursary</span></div>
+                            <h2>Order Receipt</h2>
+                        </div>
+                        <div class="receipt-details">
+                            <div class="company-details">
+                                <p><strong>Shinde Nursary</strong></p>
+                                <p>123 Garden Lane, Pune, MH 411001</p>
+                                <p>+91 98765 43210</p>
+                            </div>
+                            <div class="order-info">
+                                <p><strong>Order ID:</strong> ${orderId}</p>
+                                <p><strong>Customer:</strong> ${customerName}</p>
+                                <p><strong>Date:</strong> ${today}</p>
+                            </div>
+                        </div>
+                        <table class="receipt-table">
+                            <thead>
+                                <tr>
+                                    <th>Product</th>
+                                    <th>Quantity</th>
+                                    <th>Price</th>
+                                    <th>Total</th>
+                                </tr>
+                            </thead>
+                            <tbody>${itemsHtml}</tbody>
+                        </table>
+                        <div class="receipt-summary">
+                            <p><strong>Subtotal:</strong> ₹${subtotal.toFixed(2)}</p>
+                            <p><strong>Discount (${discount}%):</strong> -₹${discountAmount.toFixed(2)}</p>
+                            <p class="grand-total"><strong>Grand Total:</strong> ₹${grandTotal.toFixed(2)}</p>
+                        </div>
+                        <div class="receipt-footer">
+                            <p>Thank you for your purchase!</p>
+                        </div>
+                        <div class="receipt-actions">
+                            <button class="btn btn-primary" onclick="downloadReceipt('${orderId}')">
+                                <i class="fas fa-download"></i> Download
+                            </button>
+                            <button class="btn btn-secondary" onclick="printReceipt()">
+                                <i class="fas fa-print"></i> Print
+                            </button>
+                        </div>
+                    </div>
+                `;
+
+                generatedReceiptContainer.innerHTML = receiptHtml;
+                generatedReceiptContainer.style.display = 'block';
+                document.getElementById('receipt-form-container').style.display = 'none';
+            }
+        });
+
+        // Global functions for buttons
+        window.downloadReceipt = function(receiptId) {
+            const receiptElement = document.getElementById(receiptId);
+            const options = {
+                margin: 0.5,
+                filename: `receipt-${receiptId}.pdf`,
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 2 },
+                jsPDF: { unit: 'in', format: 'letter', orientation: 'portrait' }
+            };
+            html2pdf().from(receiptElement).set(options).save();
+        }
+
+        window.printReceipt = function() {
+            window.print();
+        }
+    </script>
+    <script src="js/script.js"></script>
+</body>
+</html>

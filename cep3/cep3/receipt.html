@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Receipt</title>
+    <link rel="stylesheet" href="css/receipt.css">
+</head>
+<body>
+    <div class="receipt-container">
+        <div class="receipt-header">
+            <div class="logo">Shinde<span>Nursary</span></div>
+            <h2>Order Receipt</h2>
+        </div>
+        <div class="receipt-details">
+            <div class="company-details">
+                <p><strong>Shinde Nursary</strong></p>
+                <p>123 Garden Lane, Pune, MH 411001</p>
+                <p>+91 98765 43210</p>
+            </div>
+            <div class="order-info">
+                <p><strong>Order ID:</strong> <span id="r-order-id">-</span></p>
+                <p><strong>Customer:</strong> <span id="r-customer">-</span></p>
+                <p><strong>Date:</strong> <span id="r-date">-</span></p>
+            </div>
+        </div>
+        <table class="receipt-table">
+            <thead>
+                <tr>
+                    <th>Product</th>
+                    <th>Quantity</th>
+                    <th>Price</th>
+                    <th>Total</th>
+                </tr>
+            </thead>
+            <tbody id="r-items">
+                <!-- items injected -->
+            </tbody>
+        </table>
+        <div class="receipt-summary">
+            <p><strong>Subtotal:</strong> <span id="r-subtotal">₹0.00</span></p>
+            <p><strong>Discount (0%):</strong> <span id="r-discount">-₹0.00</span></p>
+            <p class="grand-total">Grand Total: <span id="r-grand">₹0.00</span></p>
+        </div>
+        <div class="receipt-footer">
+            <p>Thank you for your purchase!</p>
+        </div>
+        <div class="receipt-actions">
+            <button onclick="downloadReceipt()">Download</button>
+            <button onclick="window.print()">Print</button>
+        </div>
+    </div>
+
+    <!-- Firebase -->
+    <script src="https://www.gstatic.com/firebasejs/10.14.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.0/firebase-analytics-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.0/firebase-firestore-compat.js"></script>
+    <script src="js/firebase.js"></script>
+    <script src="js/receipt.js"></script>
+</body>
+</html>
+
+

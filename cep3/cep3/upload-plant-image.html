@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plant Detection - Nursery Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="header">
+        <div class="header-top">
+            <div class="logo"><a href="index.html" style="text-decoration: none; color: inherit;">Shinde<span>Nursary</span></a></div>
+            <div class="header-icons">
+                <a href="landing.html" class="user" style="text-decoration: none; color: inherit;">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </a>
+            </div>
+        </div>
+    </div>
+    <main>
+        <div class="plant-detection-section" style="display: block;">
+            <div class="section-header">
+                <div class="section-header-content">
+                    <h2><i class="fas fa-seedling"></i> Plant Detection</h2>
+                    <p>Upload an image to identify a plant, detect diseases, and get care suggestions.</p>
+                </div>
+                <a href="dashboard.html" class="btn btn-outline back-to-dashboard">
+                    <i class="fas fa-arrow-left"></i> Back to Dashboard
+                </a>
+            </div>
+
+            <!-- Upload Area -->
+            <div class="upload-container">
+                <div class="upload-area" id="plantUploadArea">
+                    <input type="file" id="plantImageInput" accept="image/*" style="display: none;">
+                    <div class="upload-content">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <h3>Drop your plant image here or click to browse</h3>
+                        <p>Supports JPG, PNG, and other image formats</p>
+                        <button class="btn btn-primary" onclick="document.getElementById('plantImageInput').click()">
+                            Choose File
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Results Section (Initially Hidden) -->
+            <div class="detection-results" id="detectionResults" style="display: none;">
+                <div class="result-card">
+                    <h3><i class="fas fa-leaf"></i> Identification Results</h3>
+                    <p><strong>Plant Name:</strong> <span id="plantNameResult">-</span></p>
+                    <p><strong>Confidence:</strong> <span id="confidenceResult">-</span></p>
+                </div>
+                <div class="result-card">
+                    <h3><i class="fas fa-bug"></i> Disease/Pest Detection</h3>
+                    <p><strong>Status:</strong> <span id="diseaseStatus">-</span></p>
+                    <p><strong>Details:</strong> <span id="diseaseDetails">-</span></p>
+                </div>
+                <div class="result-card">
+                    <h3><i class="fas fa-notes-medical"></i> Care Suggestions</h3>
+                    <ul id="careSuggestionsList">
+                        <li>No suggestions available.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Detection History -->
+            <div class="detection-history">
+                <div class="section-header">
+                    <h2><i class="fas fa-history"></i> Detection History</h2>
+                    <p>Review your past plant detections.</p>
+                </div>
+                <div class="history-list">
+                    <div class="history-item">
+                        <img src="https://via.placeholder.com/60x60/00ab23/ffffff?text=P" alt="Plant" class="history-image">
+                        <div class="history-details">
+                            <h4>Rose Plant</h4>
+                            <p><strong>Identified:</strong> 2 days ago</p>
+                            <p><strong>Status:</strong> Healthy</p>
+                        </div>
+                        <button class="btn btn-sm btn-outline">View Details</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const uploadArea = document.getElementById('plantUploadArea');
+            const fileInput = document.getElementById('plantImageInput');
+            const resultsContainer = document.getElementById('detectionResults');
+
+            // Handle file selection via button
+            uploadArea.addEventListener('click', () => fileInput.click());
+
+            // Handle file upload
+            fileInput.addEventListener('change', (e) => {
+                const file = e.target.files[0];
+                if (file) {
+                    uploadImage(file);
+                }
+            });
+
+            async function uploadImage(file) {
+                const formData = new FormData();
+                formData.append('file', file);
+
+                // Show a loading state (optional)
+                resultsContainer.style.display = 'block';
+                document.getElementById('plantNameResult').textContent = 'Identifying...';
+                document.getElementById('confidenceResult').textContent = '-';
+
+                try {
+                    const response = await fetch('http://127.0.0.1:5000/predict', {
+                        method: 'POST',
+                        body: formData
+                    });
+
+                    if (!response.ok) {
+                        throw new Error(`HTTP error! status: ${response.status}`);
+                    }
+
+                    const data = await response.json();
+                    displayResults(data);
+
+                } catch (error) {
+                    console.error('Error:', error);
+                    document.getElementById('plantNameResult').textContent = 'Error during prediction.';
+                }
+            }
+
+            function displayResults(data) {
+                if (data.error) {
+                    document.getElementById('plantNameResult').textContent = `Error: ${data.error}`;
+                    return;
+                }
+
+                document.getElementById('plantNameResult').textContent = data.prediction;
+                document.getElementById('confidenceResult').textContent = data.confidence;
+
+                // For now, disease and care are placeholders
+                document.getElementById('diseaseStatus').textContent = 'Healthy'; // Placeholder
+                document.getElementById('diseaseDetails').textContent = 'No diseases detected.'; // Placeholder
+                document.getElementById('careSuggestionsList').innerHTML = '<li>Water regularly.</li><li>Provide ample sunlight.</li>'; // Placeholder
+            }
+        });
+    </script>
+    <script src="js/script.js"></script>
+</body>
+</html>

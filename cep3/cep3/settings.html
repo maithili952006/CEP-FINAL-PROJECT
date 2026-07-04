@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings - Plants Nursery</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        /* Small page-specific adjustments */
+        .settings-container { max-width: 1000px; margin: 2rem auto; padding: 1rem; }
+        .settings-grid { display: grid; grid-template-columns: 1fr 320px; gap: 1.5rem; }
+        .card { background: #fff; padding: 1rem 1.25rem; border-radius: 8px; box-shadow: 0 6px 18px rgba(0,0,0,0.05); }
+        .section-title { display:flex; align-items:center; gap:.5rem; margin-bottom:.75rem; }
+        .form-row { margin-bottom: .75rem; }
+        label { display:block; font-weight:600; margin-bottom:6px; }
+        input[type="text"], input[type="email"], input[type="password"], select { width:100%; padding:10px; border:1px solid #ddd; border-radius:6px; }
+        .toggle { display:flex; align-items:center; justify-content:space-between; padding:8px 10px; border-radius:6px; background:#f8f8f8; }
+        .btn { display:inline-block; background:#2e7d32; color:#fff; padding:10px 14px; border-radius:6px; border:none; cursor:pointer; }
+        .danger { background:#c62828; }
+        .small-note { color:#666; font-size:.9rem; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="header-top">
+            <div class="logo">Plants<span> Nursery</span></div>
+            <div class="search-section">
+                <div class="search-bar">
+                    <input type="text" placeholder="Search plants, flowers, seeds..." id="searchInput">
+                    <button class="search-btn" id="searchBtn"><i class="fas fa-search"></i></button>
+                </div>
+            </div>
+            <div class="header-icons">
+                <a href="landing.html" class="user" style="text-decoration:none;color:inherit"><i class="fas fa-user"></i><span>Home</span></a>
+            </div>
+        </div>
+        <nav class="header-nav">
+            <ul>
+                <li>
+                    <a href="dashboard.html" style="display: flex; align-items: center; gap: 5px; font-weight: bold; color: #2e7d32;">
+                        <i class="fas fa-arrow-left"></i>
+                        Back to Dashboard
+                    </a>
+                </li>
+                <!-- <li><a href="manage-stock.html">Inventory</a></li>
+                <li><a href="orders.html">Orders</a></li>
+                <li><a href="customers.html">Customers</a></li>
+                <li><a href="#settings" class="active">Settings</a></li>
+                <li><a href="#logout"><i class="fas fa-sign-out-alt"></i> Logout</a></li> -->
+            </ul>
+        </nav>
+    </div>
+
+    <main class="settings-container">
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:1rem;">
+            <div>
+                <h1 style="margin:0">Settings</h1>
+                <p class="small-note" style="margin:0.5rem 0 0 0">Manage account, profile and preferences for your store.</p>
+            </div>
+            <a href="dashboard.html" class="btn" style="background:#4a6741; text-decoration:none;">
+                <i class="fas fa-arrow-left" style="margin-right:8px;"></i>
+                Back to Dashboard
+            </a>
+        </div>
+
+        <div class="settings-grid">
+            <div>
+                <div class="card" id="accountCard">
+                    <div class="section-title"><i class="fas fa-user-cog"></i><h3>Account</h3></div>
+                    <div class="form-row">
+                        <label for="accountEmail">Email</label>
+                        <input type="email" id="accountEmail" placeholder="you@company.com">
+                    </div>
+                    <div class="form-row">
+                        <label for="displayName">Display Name</label>
+                        <input type="text" id="displayName" placeholder="Shop / Owner name">
+                    </div>
+                    <div class="form-row">
+                        <label for="changePassword">Change Password</label>
+                        <input type="password" id="changePassword" placeholder="New password">
+                    </div>
+                    <div class="form-row">
+                        <button class="btn" id="saveAccountBtn">Save account</button>
+                        <span id="accountMsg" style="margin-left:10px;color:#2e7d32;font-weight:600"></span>
+                    </div>
+                </div>
+
+                <div class="card" style="margin-top:1rem;" id="profileCard">
+                    <div class="section-title"><i class="fas fa-id-badge"></i><h3>Profile</h3></div>
+                    <div class="form-row">
+                        <label for="phone">Contact Phone</label>
+                        <input type="text" id="phone" placeholder="+91 91234 56789">
+                    </div>
+                    <div class="form-row">
+                        <label for="address">Business Address</label>
+                        <input type="text" id="address" placeholder="Street, City, State">
+                    </div>
+                    <div class="form-row">
+                        <label for="website">Website (optional)</label>
+                        <input type="text" id="website" placeholder="https://example.com">
+                    </div>
+                    <div class="form-row">
+                        <button class="btn" id="saveProfileBtn">Save profile</button>
+                        <span id="profileMsg" style="margin-left:10px;color:#2e7d32;font-weight:600"></span>
+                    </div>
+                </div>
+
+                <div class="card" style="margin-top:1rem;" id="dangerCard">
+                    <div class="section-title"><i class="fas fa-exclamation-triangle"></i><h3>Danger Zone</h3></div>
+                    <p class="small-note">Account deletion is permanent. This will remove your account and data (if using Firebase/remote storage).</p>
+                    <div style="margin-top:.75rem;">
+                        <button class="btn danger" id="deleteAccountBtn">Delete account</button>
+                    </div>
+                </div>
+            </div>
+
+            <aside>
+                <div class="card" id="prefsCard">
+                    <div class="section-title"><i class="fas fa-bell"></i><h3>Notifications</h3></div>
+                    <div style="display:grid;gap:.6rem;">
+                        <div class="toggle">
+                            <div>
+                                <strong>Email alerts</strong>
+                                <div class="small-note">Order and stock alerts by email</div>
+                            </div>
+                            <input type="checkbox" id="notifEmail">
+                        </div>
+
+                        <div class="toggle">
+                            <div>
+                                <strong>SMS alerts</strong>
+                                <div class="small-note">Critical alerts by SMS</div>
+                            </div>
+                            <input type="checkbox" id="notifSms">
+                        </div>
+
+                        <div class="toggle">
+                            <div>
+                                <strong>Promotional</strong>
+                                <div class="small-note">Receive promotional emails</div>
+                            </div>
+                            <input type="checkbox" id="notifPromo">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card" style="margin-top:1rem;" id="appearanceCard">
+                    <div class="section-title"><i class="fas fa-paint-roller"></i><h3>Appearance</h3></div>
+                    <div class="form-row">
+                        <label for="themeSelect">Theme</label>
+                        <select id="themeSelect">
+                            <option value="auto">Auto (system)</option>
+                            <option value="light">Light</option>
+                            <option value="dark">Dark</option>
+                        </select>
+                    </div>
+                    <div class="form-row">
+                        <button class="btn" id="savePrefsBtn">Save preferences</button>
+                        <span id="prefsMsg" style="margin-left:10px;color:#2e7d32;font-weight:600"></span>
+                    </div>
+                </div>
+            </aside>
+        </div>
+
+    </main>
+
+    <!-- Firebase CDN compat SDKs (optional) -->
+    <script src="https://www.gstatic.com/firebasejs/10.14.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.0/firebase-analytics-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.0/firebase-firestore-compat.js"></script>
+    <script src="js/firebase.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        // Prevent non-authenticated users from viewing settings
+        if (window.authHelpers) { authHelpers.guard({ redirectTo: 'login.html' }); }
+
+        // Load saved preferences/profile from localStorage as a lightweight fallback
+        function loadSaved() {
+            try {
+                const p = JSON.parse(localStorage.getItem('profile') || '{}');
+                document.getElementById('accountEmail').value = p.email || '';
+                document.getElementById('displayName').value = p.displayName || '';
+                document.getElementById('phone').value = p.phone || '';
+                document.getElementById('address').value = p.address || '';
+                document.getElementById('website').value = p.website || '';
+                const prefs = JSON.parse(localStorage.getItem('prefs') || '{}');
+                document.getElementById('notifEmail').checked = !!prefs.notifEmail;
+                document.getElementById('notifSms').checked = !!prefs.notifSms;
+                document.getElementById('notifPromo').checked = !!prefs.notifPromo;
+                document.getElementById('themeSelect').value = prefs.theme || 'auto';
+            } catch (e) { /* ignore */ }
+        }
+
+        function saveProfileToLocal() {
+            const profile = {
+                email: document.getElementById('accountEmail').value.trim(),
+                displayName: document.getElementById('displayName').value.trim(),
+                phone: document.getElementById('phone').value.trim(),
+                address: document.getElementById('address').value.trim(),
+                website: document.getElementById('website').value.trim()
+            };
+            localStorage.setItem('profile', JSON.stringify(profile));
+            document.getElementById('profileMsg').textContent = 'Saved';
+            setTimeout(()=>document.getElementById('profileMsg').textContent = '', 2000);
+        }
+
+        function saveAccountChanges() {
+            const newPass = document.getElementById('changePassword').value;
+            const email = document.getElementById('accountEmail').value.trim();
+
+            // Update email in local profile store
+            try {
+                const p = JSON.parse(localStorage.getItem('profile') || '{}');
+                p.email = email; localStorage.setItem('profile', JSON.stringify(p));
+            } catch(e){}
+
+            if (newPass && window.fb && window.fb.auth && window.fb.auth.currentUser) {
+                // Attempt to update password using Firebase auth (compat)
+                window.fb.auth.currentUser.updatePassword(newPass).then(function(){
+                    document.getElementById('accountMsg').textContent = 'Password updated';
+                    document.getElementById('changePassword').value = '';
+                    setTimeout(()=>document.getElementById('accountMsg').textContent = '', 2000);
+                }).catch(function(err){
+                    console.warn('Password change failed', err);
+                    alert('Password update failed: ' + (err && err.message ? err.message : 'Please re-login and try again'));
+                });
+                return;
+            }
+
+            document.getElementById('accountMsg').textContent = 'Saved locally';
+            setTimeout(()=>document.getElementById('accountMsg').textContent = '', 2000);
+        }
+
+        function savePrefs() {
+            const prefs = {
+                notifEmail: document.getElementById('notifEmail').checked,
+                notifSms: document.getElementById('notifSms').checked,
+                notifPromo: document.getElementById('notifPromo').checked,
+                theme: document.getElementById('themeSelect').value
+            };
+            localStorage.setItem('prefs', JSON.stringify(prefs));
+            document.getElementById('prefsMsg').textContent = 'Saved';
+            setTimeout(()=>document.getElementById('prefsMsg').textContent = '', 2000);
+            applyTheme(prefs.theme);
+        }
+
+        function applyTheme(theme) {
+            if (theme === 'dark') document.documentElement.classList.add('dark');
+            else if (theme === 'light') document.documentElement.classList.remove('dark');
+            else document.documentElement.classList.remove('dark');
+        }
+
+        document.addEventListener('DOMContentLoaded', function(){
+            loadSaved();
+            document.getElementById('saveProfileBtn').addEventListener('click', saveProfileToLocal);
+            document.getElementById('saveAccountBtn').addEventListener('click', saveAccountChanges);
+            document.getElementById('savePrefsBtn').addEventListener('click', savePrefs);
+            document.getElementById('deleteAccountBtn').addEventListener('click', function(){
+                if (!confirm('Delete account and all local data? This cannot be undone locally.')) return;
+                try { localStorage.removeItem('profile'); localStorage.removeItem('prefs'); } catch(e){}
+                alert('Local data removed. To delete a remote account, please use the Firebase console or contact support.');
+            });
+        });
+    </script>
+    <script src="js/script.js"></script>
+</body>
+</html>

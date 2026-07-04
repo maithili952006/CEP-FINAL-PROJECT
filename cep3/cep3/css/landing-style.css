@@ -1,0 +1,184 @@
+/* General Body Styles */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f9f9f9;
+    color: #333;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Header Styles */
+header {
+    background-color: #fff;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    padding: 1rem 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.header-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: #2e7d32; /* Dark green */
+}
+
+nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+}
+
+nav a {
+    text-decoration: none;
+    color: #2e7d32;
+    font-weight: 500;
+}
+
+nav a:hover {
+    color: #4caf50; /* Brighter green */
+}
+
+nav a i {
+    font-size: 1.2rem;
+}
+
+/* Hero Section */
+.hero {
+    background: url('../assets/Indoors Display of Potted Plants.png') no-repeat left center;
+    background-size: contain;
+    height: 80vh;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    position: relative;
+}
+
+.hero-content {
+    text-align: center;
+    margin-right: 10%;
+}
+
+.hero-content h1, .hero-content p {
+    font-family: 'Dancing Script', cursive;
+    color: #2e6b2e;
+    text-shadow: none;
+}
+
+
+.hero-content .btn {
+    background-color: #adff2f;
+    color: #000;
+    padding: 10px 20px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+.footer-img {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    height: 100px;
+}
+
+.upper-right-img {
+    position: absolute;
+    top: 0;
+    right: 0;
+    height: 200px;
+    z-index: 10;
+}
+
+.btn:hover {
+    background-color: #8bc34a; /* Slightly darker lime */
+    transform: translateY(-2px);
+}
+
+/* Login Page Styles */
+.login-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 80vh;
+}
+
+.login-box {
+    background: #fff;
+    padding: 3rem;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    border-radius: 10px;
+    text-align: center;
+    width: 100%;
+    max-width: 400px;
+}
+
+.login-box h2 {
+    color: #2e7d32;
+    margin-bottom: 2rem;
+}
+
+.input-group {
+    margin-bottom: 1.5rem;
+    text-align: left;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 1rem;
+}
+
+.login-btn {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    background-color: #4caf50;
+    color: white;
+    font-size: 1.1rem;
+    font-weight: bold;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.login-btn:hover {
+    background-color: #388e3c;
+}
+
+.login-links {
+    margin-top: 1.5rem;
+    font-size: 0.9rem;
+}
+
+.login-links a {
+    color: #4caf50;
+    text-decoration: none;
+}
+
+.login-links a:hover {
+    text-decoration: underline;
+}

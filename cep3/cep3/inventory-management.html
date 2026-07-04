@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventory Management - ShindeNursary Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="header">
+        <div class="header-top">
+            <div class="logo">Shinde<span>Nursary</span></div>
+            <div class="search-section">
+                <div class="search-bar">
+                    <input type="text" placeholder="Search plants, flowers, seeds..." id="searchInput">
+                    <button class="search-btn" id="searchBtn">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="header-icons">
+                <div class="user">
+                    <i class="fas fa-user"></i>
+                    <span>Login</span>
+                </div>
+            </div>
+        </div>
+        <nav class="header-nav">
+            <ul>
+                <li>
+                    <a href="inventory-management.html" class="has-dropdown active">
+                        <i class="fas fa-warehouse"></i>
+                        Inventory Management
+                    </a>
+                    <ul class="dropdown">
+                        <li><a href="#add-new-plant" onclick="showInventorySection('add-new-plant'); return false;">Add New Plant/Flower</a></li>
+                        <li><a href="#manage-stock" onclick="showInventorySection('manage-stock'); return false;">Manage Stock</a></li>
+                        <li><a href="#categories" onclick="showInventorySection('categories'); return false;">Categories (Indoor, Outdoor, Seasonal, Medicinal, Decorative)</a></li>
+                        <li><a href="#low-stock-alerts" onclick="showInventorySection('low-stock-alerts'); return false;">Low Stock Alerts</a></li>
+                        <li><a href="#bulk-upload" onclick="showInventorySection('bulk-upload'); return false;">Bulk Upload / Import</a></li>
+                    </ul>
+                </li>
+                <li>
+                    <a href="orders.html" class="has-dropdown">
+                        <i class="fas fa-box"></i>
+                        Orders
+                    </a>
+                </li>
+                <li>
+                    <a href="customers.html" class="has-dropdown">
+                        <i class="fas fa-users"></i>
+                        Customers
+                    </a>
+                </li>
+                <li>
+                    <a href="sales-finance.html" class="has-dropdown">
+                        <i class="fas fa-chart-line"></i>
+                        Sales & Finance
+                    </a>
+                </li>
+                <li>
+                    <a href="plant-detection.html" class="has-dropdown">
+                        <i class="fas fa-seedling"></i>
+                        Plant Detection
+                    </a>
+                </li>
+                <li>
+                    <a href="suppliers.html" class="has-dropdown">
+                        <i class="fas fa-truck"></i>
+                        Suppliers
+                    </a>
+                </li>
+                <li>
+                    <a href="analytics.html" class="has-dropdown">
+                        <i class="fas fa-chart-pie"></i>
+                        Analytics
+                    </a>
+                </li>
+                <li>
+                    <a href="settings.html">
+                        <i class="fas fa-cog"></i>
+                        Settings
+                    </a>
+                </li>
+                <li>
+                    <a href="#logout">
+                        <i class="fas fa-sign-out-alt"></i>
+                        Logout
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </div>
+
+    <main>
+        <h1>Inventory Management</h1>
+        
+        <!-- Inventory Management Sections -->
+        <div id="inventory-sections" class="inventory-sections">
+            <!-- Add New Plant/Flower Section -->
+            <div id="add-new-plant" class="inventory-section active">
+                <div class="section-header">
+                    <h2><i class="fas fa-plus-circle"></i> Add New Plant/Flower</h2>
+                    <p>Add a new plant or flower to your inventory</p>
+                </div>
+                <div class="form-container">
+                    <form class="plant-form" id="addPlantForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="plantName">Plant/Flower Name *</label>
+                                <input type="text" id="plantName" name="plantName" required placeholder="e.g., Rose, Tulip, Snake Plant">
+                            </div>
+                            <div class="form-group">
+                                <label for="plantCategory">Category *</label>
+                                <select id="plantCategory" name="plantCategory" required>
+                                    <option value="">Select Category</option>
+                                    <option value="indoor">Indoor</option>
+                                    <option value="outdoor">Outdoor</option>
+                                    <option value="seasonal">Seasonal</option>
+                                    <option value="medicinal">Medicinal</option>
+                                    <option value="decorative">Decorative</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="plantPrice">Price (₹) *</label>
+                                <input type="number" id="plantPrice" name="plantPrice" required min="0" step="0.01" placeholder="299.00">
+                            </div>
+                            <div class="form-group">
+                                <label for="stockQuantity">Stock Quantity *</label>
+                                <input type="number" id="stockQuantity" name="stockQuantity" required min="0" placeholder="50">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="plantDescription">Description</label>
+                                <textarea id="plantDescription" name="plantDescription" rows="3" placeholder="Brief description of the plant..."></textarea>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="plantPhoto">Plant Photo</label>
+                                <div class="file-upload-area" id="fileUploadArea">
+                                    <input type="file" id="plantPhoto" name="plantPhoto" accept="image/*" style="display: none;">
+                                    <div class="upload-content">
+                                        <i class="fas fa-cloud-upload-alt"></i>
+                                        <p>Click to upload or drag and drop</p>
+                                        <span>PNG, JPG, GIF up to 10MB</span>
+                                    </div>
+                                </div>
+                                <div class="image-preview" id="imagePreview" style="display: none;">
+                                    <img id="previewImg" src="" alt="Preview">
+                                    <button type="button" class="remove-image" id="removeImage">×</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-save"></i> Add Plant
+                            </button>
+                            <button type="button" class="btn btn-secondary" onclick="resetForm()">
+                                <i class="fas fa-times"></i> Cancel
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Manage Stock Section -->
+            <div id="manage-stock" class="inventory-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-warehouse"></i> Manage Stock</h2>
+                    <p>Update quantities, edit information, and manage availability</p>
+                </div>
+                <div class="stock-controls">
+                    <div class="search-filter">
+                        <input type="text" id="stockSearch" placeholder="Search plants...">
+                        <select id="categoryFilter">
+                            <option value="">All Categories</option>
+                            <option value="indoor">Indoor</option>
+                            <option value="outdoor">Outdoor</option>
+                            <option value="seasonal">Seasonal</option>
+                            <option value="medicinal">Medicinal</option>
+                            <option value="decorative">Decorative</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="stock-table-container">
+                    <table class="stock-table">
+                        <thead>
+                            <tr>
+                                <th>Image</th>
+                                <th>Name</th>
+                                <th>Category</th>
+                                <th>Price</th>
+                                <th>Stock</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="stockTableBody">
+                            <!-- Sample data rows -->
+                            <tr>
+                                <td><img src="https://via.placeholder.com/50x50/00ab23/ffffff?text=R" alt="Rose" class="plant-thumb"></td>
+                                <td>Tejas Rose</td>
+                                <td><span class="category-badge outdoor">Outdoor</span></td>
+                                <td>₹299</td>
+                                <td>
+                                    <input type="number" value="25" min="0" class="stock-input">
+                                </td>
+                                <td>
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" checked>
+                                        <span class="slider"></span>
+                                    </label>
+                                </td>
+                                <td>
+                                    <button class="btn-icon edit-btn" title="Edit"><i class="fas fa-edit"></i></button>
+                                    <button class="btn-icon delete-btn" title="Delete"><i class="fas fa-trash"></i></button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><img src="https://via.placeholder.com/50x50/00ab23/ffffff?text=S" alt="Snake Plant" class="plant-thumb"></td>
+                                <td>Tejas Snake Plant</td>
+                                <td><span class="category-badge indoor">Indoor</span></td>
+                                <td>₹450</td>
+                                <td>
+                                    <input type="number" value="3" min="0" class="stock-input low-stock">
+                                </td>
+                                <td>
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" checked>
+                                        <span class="slider"></span>
+                                    </label>
+                                </td>
+                                <td>
+                                    <button class="btn-icon edit-btn" title="Edit"><i class="fas fa-edit"></i></button>
+                                    <button class="btn-icon delete-btn" title="Delete"><i class="fas fa-trash"></i></button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Categories Section -->
+            <div id="categories" class="inventory-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-tags"></i> Categories</h2>
+                    <p>Organize your plants into different categories</p>
+                </div>
+                <div class="categories-grid">
+                    <div class="category-card" data-category="indoor">
+                        <div class="category-icon">
+                            <i class="fas fa-home"></i>
+                        </div>
+                        <h3>Indoor Plants</h3>
+                        <p class="plant-count">12 plants</p>
+                        <div class="category-actions">
+                            <button class="btn btn-outline">View Plants</button>
+                            <button class="btn btn-primary">Add Plant</button>
+                        </div>
+                    </div>
+                    <div class="category-card" data-category="outdoor">
+                        <div class="category-icon">
+                            <i class="fas fa-tree"></i>
+                        </div>
+                        <h3>Outdoor Plants</h3>
+                        <p class="plant-count">8 plants</p>
+                        <div class="category-actions">
+                            <button class="btn btn-outline">View Plants</button>
+                            <button class="btn btn-primary">Add Plant</button>
+                        </div>
+                    </div>
+                    <div class="category-card" data-category="seasonal">
+                        <div class="category-icon">
+                            <i class="fas fa-calendar-alt"></i>
+                        </div>
+                        <h3>Seasonal Plants</h3>
+                        <p class="plant-count">15 plants</p>
+                        <div class="category-actions">
+                            <button class="btn btn-outline">View Plants</button>
+                            <button class="btn btn-primary">Add Plant</button>
+                        </div>
+                    </div>
+                    <div class="category-card" data-category="medicinal">
+                        <div class="category-icon">
+                            <i class="fas fa-leaf"></i>
+                        </div>
+                        <h3>Medicinal Plants</h3>
+                        <p class="plant-count">6 plants</p>
+                        <div class="category-actions">
+                            <button class="btn btn-outline">View Plants</button>
+                            <button class="btn btn-primary">Add Plant</button>
+                        </div>
+                    </div>
+                    <div class="category-card" data-category="decorative">
+                        <div class="category-icon">
+                            <i class="fas fa-palette"></i>
+                        </div>
+                        <h3>Decorative Plants</h3>
+                        <p class="plant-count">20 plants</p>
+                        <div class="category-actions">
+                            <button class="btn btn-outline">View Plants</button>
+                            <button class="btn btn-primary">Add Plant</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Low Stock Alerts Section -->
+            <div id="low-stock-alerts" class="inventory-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-exclamation-triangle"></i> Low Stock Alerts</h2>
+                    <p>Monitor and manage low stock notifications</p>
+                </div>
+                <div class="alert-settings">
+                    <div class="settings-card">
+                        <h3>Alert Thresholds</h3>
+                        <div class="setting-item">
+                            <label for="lowStockThreshold">Low Stock Threshold</label>
+                            <input type="number" id="lowStockThreshold" value="10" min="1">
+                            <span>items</span>
+                        </div>
+                        <div class="setting-item">
+                            <label for="criticalStockThreshold">Critical Stock Threshold</label>
+                            <input type="number" id="criticalStockThreshold" value="5" min="1">
+                            <span>items</span>
+                        </div>
+                        <button class="btn btn-primary">Save Settings</button>
+                    </div>
+                </div>
+                <div class="alerts-list">
+                    <h3>Current Alerts</h3>
+                    <div class="alert-item critical">
+                        <div class="alert-icon">
+                            <i class="fas fa-exclamation-circle"></i>
+                        </div>
+                        <div class="alert-content">
+                            <h4>Tejas Snake Plant - Critical Stock</h4>
+                            <p>Only 3 items remaining in stock</p>
+                            <span class="alert-time">2 hours ago</span>
+                        </div>
+                        <div class="alert-actions">
+                            <button class="btn btn-sm btn-primary">Restock</button>
+                            <button class="btn btn-sm btn-outline">Dismiss</button>
+                        </div>
+                    </div>
+                    <div class="alert-item warning">
+                        <div class="alert-icon">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <div class="alert-content">
+                            <h4>Tejas Rose - Low Stock</h4>
+                            <p>Only 8 items remaining in stock</p>
+                            <span class="alert-time">1 day ago</span>
+                        </div>
+                        <div class="alert-actions">
+                            <button class="btn btn-sm btn-primary">Restock</button>
+                            <button class="btn btn-sm btn-outline">Dismiss</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bulk Upload Section -->
+            <div id="bulk-upload" class="inventory-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-file-upload"></i> Bulk Upload / Import</h2>
+                    <p>Upload multiple plants at once via Excel/CSV files</p>
+                </div>
+                <div class="upload-container">
+                    <div class="upload-area" id="bulkUploadArea">
+                        <input type="file" id="bulkFileInput" accept=".xlsx,.xls,.csv" style="display: none;">
+                        <div class="upload-content">
+                            <i class="fas fa-file-excel"></i>
+                            <h3>Drop your file here or click to browse</h3>
+                            <p>Supports Excel (.xlsx, .xls) and CSV files</p>
+                            <button class="btn btn-primary" onclick="document.getElementById('bulkFileInput').click()">
+                                Choose File
+                            </button>
+                        </div>
+                    </div>
+                    <div class="upload-template">
+                        <h3>Download Template</h3>
+                        <p>Use our template to ensure proper formatting</p>
+                        <button class="btn btn-outline">
+                            <i class="fas fa-download"></i> Download Template
+                        </button>
+                    </div>
+                </div>
+                <div class="upload-progress" id="uploadProgress" style="display: none;">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                    <p class="progress-text" id="progressText">Uploading...</p>
+                </div>
+                <div class="upload-results" id="uploadResults" style="display: none;">
+                    <h3>Upload Results</h3>
+                    <div class="results-summary">
+                        <div class="result-item success">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Successfully imported: <strong>15</strong> plants</span>
+                        </div>
+                        <div class="result-item error">
+                            <i class="fas fa-times-circle"></i>
+                            <span>Failed to import: <strong>2</strong> plants</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Firebase CDN compat SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/10.14.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.0/firebase-analytics-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.0/firebase-storage-compat.js"></script>
+    <script src="js/firebase.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        authHelpers.guard({ redirectTo: 'login.html' });
+    </script>
+    <script src="js/script.js"></script>
+    <script src="js/inventory-management.js"></script>
+    <script src="js/firestore-data.js"></script>
+</body>
+</html>

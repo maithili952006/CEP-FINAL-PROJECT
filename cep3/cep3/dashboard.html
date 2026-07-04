@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nursery Seller Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="header">
+        <div class="header-top">
+            <div class="logo">Shinde<span>Nursary</span></div>
+            <div class="search-section">
+                <div class="search-bar">
+                    <input type="text" placeholder="Search plants, flowers, seeds..." id="searchInput">
+                    <button class="search-btn" id="searchBtn">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="header-icons">
+                <a href="index.html" class="user" style="text-decoration:none;color:inherit; display:inline-flex; align-items:center; gap:.5rem;">
+                    <i class="fas fa-user"></i>
+                    <span>Login</span>
+                </a>
+            </div>
+        </div>
+        <nav class="header-nav">
+            <ul>
+                <li>
+                    <a href="#inventory" class="has-dropdown">
+                        <i class="fas fa-warehouse"></i>
+                        Inventory Management
+                    </a>
+                    <ul class="dropdown">
+                        <li><a href="add-new-plant.html">Add New Plant/Flower</a></li>
+                        <li><a href="manage-stock.html">Manage Stock</a></li>
+                        <li><a href="categories.html">Categories</a></li>
+                    </ul>
+                </li>
+                <li>
+                    <a href="#orders" class="has-dropdown">
+                        <i class="fas fa-box"></i>
+                        Orders
+                    </a>
+                    <ul class="dropdown">
+                        <li><a href="new-orders.html">New Orders</a></li>
+                    </ul>
+                </li>
+                <li>
+                    <a href="#plant-detection" class="has-dropdown">
+                        <i class="fas fa-seedling"></i>
+                        Plant Detection
+                    </a>
+                    <ul class="dropdown">
+                        <li><a href="upload-plant-image.html">Upload Plant Image</a></li>
+                    </ul>
+                </li>
+                <li>
+                    <a href="#analytics" class="has-dropdown">
+                        <i class="fas fa-chart-pie"></i>
+                        Analytics
+                    </a>
+                    <ul class="dropdown">
+                        <li><a href="sales-overview.html">Sales Overview</a></li>
+                        <li><a href="best-selling-plants.html">Best-Selling Plants</a></li>
+                    </ul>
+                </li>
+                <li>
+                    <a href="settings.html">
+                        <i class="fas fa-cog"></i>
+                        Settings
+                    </a>
+                </li>
+                <li>
+                    <a href="#logout">
+                        <i class="fas fa-sign-out-alt"></i>
+                        Logout
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </div>
+    <main>
+        <h1>Welcome to the Seller Dashboard</h1>
+        <!-- <p>Select an option to get started.</p> -->
+        
+
+
+        
+        <div class="category-grid">
+            <div class="category-item">
+                <div class="category-icon">
+                    <img src="https://nurserylive.com/cdn/shop/files/nurserylive-gardening-menu_119x135.png?v=1652634796" alt="Gardening">
+                </div>
+                <span>Gardening</span>
+            </div>
+            <div class="category-item">
+                <div class="category-icon">
+                    <img src="https://nurserylive.com/cdn/shop/files/nurserylive-plant-menu_119x136.png?v=1652634796" alt="Plants">
+                </div>
+                <span>Plants</span>
+            </div>
+            <div class="category-item">
+                <div class="category-icon">
+                    <img src="https://nurserylive.com/cdn/shop/files/nurserylive-seeds-menu_119x135.png?v=1652634796" alt="Seeds">
+                </div>
+                <span>Seeds</span>
+            </div>
+            <div class="category-item">
+                <div class="category-icon">
+                    <img src="https://nurserylive.com/cdn/shop/files/nurserylive-bulbs-menu_119x135.png?v=1652634796" alt="Bulbs">
+                </div>
+                <span>Bulbs</span>
+            </div>
+            <div class="category-item">
+                <div class="category-icon">
+                    <img src="https://nurserylive.com/cdn/shop/files/nurserylive-pots-menu_f7031d54-4be7-47cb-b6c7-b15010b952a6_119x135.png?v=1652968014" alt="Pots">
+                </div>
+                <span>Pots</span>
+            </div>
+            <div class="category-item">
+                <div class="category-icon">
+                    <img src="https://nurserylive.com/cdn/shop/files/nurserylive-fertilizer-menu_119x135.png?v=1652967754" alt="Fertilizers">
+                </div>
+                <span>Fertilizers</span>
+            </div>
+            <div class="category-item">
+                <div class="category-icon">
+                    <img src="https://nurserylive.com/cdn/shop/files/nurserylive-corporate-menu_119x135.png?v=1652634796" alt="Corporate">
+                </div>
+                <span>Corporate</span>
+            </div>
+            <div class="category-item">
+                <div class="category-icon">
+                    <img src="https://nurserylive.com/cdn/shop/files/nurserylive-pebbles-menu_119x135.png?v=1652634796" alt="Pebbles">
+                </div>
+                <span>Pebbles</span>
+            </div>
+        </div>
+
+        
+
+        <div class="dashboard-cards">
+            <div class="card">
+                <h3>Total Orders</h3>
+                <p class="number" id="totalOrdersNum">–</p>
+                <p class="status" id="totalOrdersDelta">&nbsp;</p>
+            </div>
+            <div class="card">
+                <h3>Revenue</h3>
+                <p class="number" id="revenueNum">–</p>
+                <p class="status" id="revenueDelta">&nbsp;</p>
+            </div>
+            <div class="card">
+                <h3>Active Customers</h3>
+                <p class="number" id="activeCustomersNum">–</p>
+                <p class="status" id="activeCustomersDelta">&nbsp;</p>
+            </div>
+            <div class="card">
+                <h3>Low Stock Items</h3>
+                <p class="number" id="lowStockNum">–</p>
+                <p class="status warning" id="lowStockNote">Needs attention</p>
+            </div>
+        </div>
+
+        <section class="hero-slider" aria-label="Promotional banners">
+            <div class="slider-track">
+                <img src="https://nurserylive.com/cdn/shop/files/nurserylive-home-page-banner-balcony-and-terrace-garden-metal-stand-v3-diwali_2dcace98-30fb-46b5-a85e-d5f6b1245c6c_1349x500.jpg?v=1698582505" alt="Nurserylive banner" class="slider-image">
+            </div>
+            <button class="slider-btn prev" aria-label="Previous banner">&#10094;</button>
+            <button class="slider-btn next" aria-label="Next banner">&#10095;</button>
+            <div class="slider-dots" role="tablist" aria-label="Banner indicators"></div>
+        </section>
+    </main>
+    <!-- Firebase CDN compat SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/10.14.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.0/firebase-analytics-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.0/firebase-firestore-compat.js"></script>
+    <script src="js/firebase.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        authHelpers.guard({ redirectTo: 'login.html' });
+    </script>
+    <script src="js/script.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+- [x] Change back-to-dashboard href in upload-plant-image.html from index.html to dashboard.html
+- [x] Change back-to-dashboard href in sales-overview.html from index.html to dashboard.html
+- [x] Change back-to-dashboard href in new-orders.html from index.html to dashboard.html
+- [x] Change back-to-dashboard href in manage-stock.html from index.html to dashboard.html
+- [x] Change back-to-dashboard href in categories.html from index.html to dashboard.html
+- [x] Change back-to-dashboard href in best-selling-plants.html from index.html to dashboard.html
+- [x] Change back-to-dashboard and cancel href in add-new-plant.html from index.html to dashboard.html

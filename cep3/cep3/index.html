@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plants Nursery - Welcome</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+        }
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        header {
+            background-color: #fff;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            padding: 1rem 0;
+        }
+        .header-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #2e7d32;
+        }
+        nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+        nav a {
+            text-decoration: none;
+            color: #2e7d32;
+            font-weight: 500;
+        }
+        .hero {
+            background: url('assets/Indoors Display of Potted Plants.png') no-repeat left center;
+            background-size: contain;
+            height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            position: relative;
+        }
+        .hero-content {
+            text-align: center;
+            margin-right: 10%;
+        }
+        .hero-content h1, .hero-content p {
+            font-family: 'Dancing Script', cursive;
+            color: #2e6b2e;
+            text-shadow: none;
+        }
+        .hero-content .btn {
+            background-color: #adff2f;
+            color: #000;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+        .upper-right-img {
+            position: absolute;
+            top: 0;
+            right: 0;
+            height: 200px;
+            z-index: 10;
+        }
+
+        /* Login Section Styles */
+        .login-section {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 100px 0;
+            background-color: #f9f9f9;
+        }
+
+        .login-container {
+            background: #fff;
+            padding: 3rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            border-radius: 10px;
+            text-align: center;
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .login-container h2 {
+            color: #2e7d32;
+            margin-bottom: 2rem;
+        }
+
+        .input-group {
+            margin-bottom: 1.5rem;
+            text-align: left;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            background-color: #4caf50;
+            color: white;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .login-btn:hover {
+            background-color: #388e3c;
+        }
+
+        .login-links {
+            margin-top: 1.5rem;
+            font-size: 0.9rem;
+        }
+
+        .login-links a {
+            color: #4caf50;
+            text-decoration: none;
+        }
+
+        .login-links a:hover {
+            text-decoration: underline;
+        }
+
+        .login-links span {
+            margin: 0 10px;
+            color: #ccc;
+        }
+
+        /* Footer Styles */
+        .site-footer {
+            background-color: #d0f0c0;
+            color: #333;
+            padding-top: 80px; /* Space for the wave */
+            position: relative;
+        }
+
+        .secret-savings-tab {
+            position: absolute;
+            left: 0;
+            top: 150px;
+            background-color: #2e7d32;
+            color: #fff;
+            padding: 15px;
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+            border-radius: 10px 0 0 10px;
+            font-weight: bold;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .footer-wave {
+            position: absolute;
+            top: -1px; /* Overlap slightly to prevent gaps */
+            left: 0;
+            width: 100%;
+            height: 80px;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 120"><path fill="#d0f0c0" fill-opacity="1" d="M0,64L80,80C160,96,320,128,480,117.3C640,107,800,53,960,42.7C1120,32,1280,64,1360,80L1440,96L1440,120L1360,120C1280,120,1120,120,960,120C800,120,640,120,480,120C320,120,160,120,80,120L0,120Z"></path><path fill="#ffffff" fill-opacity="1" d="M0,64L80,80C160,96,320,128,480,117.3C640,107,800,53,960,42.7C1120,32,1280,64,1360,80L1440,96L1440,0L1360,0C1280,0,1120,0,960,0C800,0,640,0,480,0C320,0,160,0,80,0L0,0Z"></path></svg>');
+            background-repeat: no-repeat;
+            background-size: cover;
+            transform: scaleY(-1); /* Flip the wave */
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            padding-bottom: 40px;
+        }
+
+        .footer-column {
+            flex: 1;
+            padding: 0 20px;
+        }
+
+        .footer-column h4 {
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .footer-column ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .footer-column li {
+            margin-bottom: 10px;
+        }
+
+        .footer-column a {
+            color: #333;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+
+        .social-icons a {
+            display: inline-block;
+            margin-right: 10px;
+            background-color: #333;
+            color: #d0f0c0;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 30px;
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid rgba(0,0,0,0.1);
+            padding: 20px 0;
+            font-size: 0.8rem;
+        }
+
+        .footer-legal a {
+            color: #333;
+            text-decoration: none;
+            margin-left: 20px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-flex">
+            <div class="logo">Plants Nursery</div>
+            <nav>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">Shop</a></li>
+                    <li><a href="#">Handover</a></li>
+                    <li><a href="#">Login</a></li>
+                    <li><a href="#"><i class="fas fa-shopping-cart"></i></a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+                <section class="hero">
+            <img src="assets/upperiimg.png" alt="" class="upper-right-img">
+            <div class="hero-content">
+                <div class="login-container">
+                    <h2>Welcome Back!</h2>
+                    <form>
+                        <div class="input-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="password">Password</label>
+                            <input type="password" id="password" name="password" required>
+                        </div>
+                        <button type="submit" class="login-btn">Login</button>
+                        <div class="login-links">
+                            <a href="#">Forgot Password?</a>
+                            <span>|</span>
+                            <a href="#">Create Account</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Firebase CDN compat SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/10.14.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.0/firebase-analytics-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.0/firebase-firestore-compat.js"></script>
+    <script src="js/firebase.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        authHelpers.guard({ redirectTo: 'login.html' });
+        var formEl = document.querySelector('.login-container form');
+        if (formEl) {
+            formEl.addEventListener('submit', function(event) {
+                event.preventDefault();
+                var email = document.getElementById('email').value.trim();
+                var password = document.getElementById('password').value;
+                authHelpers.loginWithEmail(email, password)
+                    .then(function() { window.location.href = 'dashboard.html'; })
+                    .catch(function(err) { alert(err.message || 'Login failed'); });
+            });
+        }
+    </script>
+
+    <footer class="site-footer">
+        <div class="secret-savings-tab">
+            Secret Savings here!
+        </div>
+        <div class="footer-wave"></div>
+        <div class="container footer-content">
+            <div class="footer-column">
+                <h4>Shop Plants</h4>
+                <ul>
+                    <li><a href="#">Indoor Plants</a></li>
+                    <li><a href="#">Outdoor Plants</a></li>
+                    <li><a href="#">Succulents</a></li>
+                    <li><a href="#">Pots & Accessories</a></li>
+                    <li><a href="#">Shop All</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Learn</h4>
+                <ul>
+                    <li><a href="#">Our Story</a></li>
+                    <li><a href="#">Plant Care Tips</a></li>
+                    <li><a href="#">Workshops</a></li>
+                    <li><a href="#">FAQs</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>About Us</h4>
+                <ul>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Wholesale</a></li>
+                    <li><a href="#">Affiliate</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Follow us</h4>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-pinterest"></i></a>
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            <p>&copy; 2025 Plants Nursery</p>
+            <div class="footer-legal">
+                <a href="#">Terms of Service</a>
+                <a href="#">Privacy Policy</a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

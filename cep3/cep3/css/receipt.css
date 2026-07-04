@@ -1,0 +1,139 @@
+/* Receipt Container */
+.receipt-container {
+    background-color: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 2rem;
+    max-width: 800px;
+    margin: 2rem auto;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Receipt Header */
+.receipt-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #f0f0f0;
+    padding-bottom: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.receipt-header .logo {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: #333;
+}
+
+.receipt-header .logo span {
+    color: #00ab23;
+}
+
+.receipt-header h2 {
+    font-size: 2rem;
+    color: #555;
+    margin: 0;
+}
+
+/* Receipt Details */
+.receipt-details {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 2rem;
+    font-size: 0.9rem;
+    color: #666;
+}
+
+.company-details p,
+.order-info p {
+    margin: 0.3rem 0;
+}
+
+/* Receipt Table */
+.receipt-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 2rem;
+}
+
+.receipt-table th,
+.receipt-table td {
+    padding: 0.8rem 1rem;
+    text-align: left;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.receipt-table th {
+    background-color: #f9f9f9;
+    font-weight: 600;
+    color: #333;
+}
+
+.receipt-table td {
+    color: #555;
+}
+
+.receipt-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Receipt Summary */
+.receipt-summary {
+    text-align: right;
+    margin-bottom: 2rem;
+    color: #555;
+}
+
+.receipt-summary p {
+    margin: 0.5rem 0;
+    font-size: 1rem;
+}
+
+.receipt-summary .grand-total {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #00ab23;
+    margin-top: 1rem;
+}
+
+/* Receipt Footer */
+.receipt-footer {
+    text-align: center;
+    padding-top: 1rem;
+    border-top: 2px solid #f0f0f0;
+    color: #888;
+    font-size: 0.9rem;
+}
+
+/* Receipt Actions */
+.receipt-actions {
+    text-align: center;
+    margin-top: 2rem;
+}
+
+/* Print-specific styles */
+@media print {
+    body * {
+        visibility: hidden;
+    }
+
+    .receipt-container, .receipt-container * {
+        visibility: visible;
+    }
+
+    .receipt-container {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        border: none;
+        box-shadow: none;
+    }
+
+    .receipt-actions {
+        display: none;
+    }
+}

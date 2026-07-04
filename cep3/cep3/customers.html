@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customers - ShindeNursary Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="header">
+        <div class="header-top">
+            <div class="logo">Shinde<span>Nursary</span></div>
+            <div class="search-section">
+                <div class="search-bar">
+                    <input type="text" placeholder="Search plants, flowers, seeds..." id="searchInput">
+                    <button class="search-btn" id="searchBtn">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="header-icons">
+                <div class="user">
+                    <i class="fas fa-user"></i>
+                    <span>Login</span>
+                </div>
+            </div>
+        </div>
+        <nav class="header-nav">
+            <ul>
+                <li>
+                    <a href="index.html" class="has-dropdown">
+                        <i class="fas fa-warehouse"></i>
+                        Inventory Management
+                    </a>
+                </li>
+                <li>
+                    <a href="index.html" class="has-dropdown">
+                        <i class="fas fa-box"></i>
+                        Orders
+                    </a>
+                </li>
+                <li>
+                    <a href="customers.html" class="has-dropdown active">
+                        <i class="fas fa-users"></i>
+                        Customers
+                    </a>
+                    <ul class="dropdown">
+                        <li><a href="#" onclick="showCustomerSection('customer-list'); event.preventDefault(); return false;">Customer List</a></li>
+                        <li><a href="#" onclick="showCustomerSection('purchase-history'); event.preventDefault(); return false;">Purchase History</a></li>
+                        <li><a href="#" onclick="showCustomerSection('feedback-reviews'); event.preventDefault(); return false;">Feedback & Reviews</a></li>
+                        <li><a href="#" onclick="showCustomerSection('loyalty-membership'); event.preventDefault(); return false;">Loyalty / Membership</a></li>
+                    </ul>
+                </li>
+                <li>
+                    <a href="sales-finance.html" class="has-dropdown">
+                        <i class="fas fa-chart-line"></i>
+                        Sales & Finance
+                    </a>
+                </li>
+                <li>
+                    <a href="plant-detection.html" class="has-dropdown">
+                        <i class="fas fa-seedling"></i>
+                        Plant Detection
+                    </a>
+                </li>
+                <li>
+                    <a href="suppliers.html" class="has-dropdown">
+                        <i class="fas fa-truck"></i>
+                        Suppliers
+                    </a>
+                </li>
+                <li>
+                    <a href="analytics.html" class="has-dropdown">
+                        <i class="fas fa-chart-pie"></i>
+                        Analytics
+                    </a>
+                </li>
+                <li>
+                    <a href="settings.html">
+                        <i class="fas fa-cog"></i>
+                        Settings
+                    </a>
+                </li>
+                <li>
+                    <a href="#logout">
+                        <i class="fas fa-sign-out-alt"></i>
+                        Logout
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </div>
+
+    <main>
+        <h1>Customer Management</h1>
+        
+        <!-- Test Navigation -->
+        <div style="background: #f0f0f0; padding: 1rem; margin: 1rem 0; border-radius: 8px;">
+            <h3>Quick Test Navigation:</h3>
+            <button onclick="showCustomerSection('customer-list')" style="margin: 5px; padding: 8px 16px; background: #00ab23; color: white; border: none; border-radius: 4px; cursor: pointer;">Customer List</button>
+            <button onclick="showCustomerSection('purchase-history')" style="margin: 5px; padding: 8px 16px; background: #00ab23; color: white; border: none; border-radius: 4px; cursor: pointer;">Purchase History</button>
+            <button onclick="showCustomerSection('feedback-reviews')" style="margin: 5px; padding: 8px 16px; background: #00ab23; color: white; border: none; border-radius: 4px; cursor: pointer;">Feedback & Reviews</button>
+            <button onclick="showCustomerSection('loyalty-membership')" style="margin: 5px; padding: 8px 16px; background: #00ab23; color: white; border: none; border-radius: 4px; cursor: pointer;">Loyalty / Membership</button>
+        </div>
+        
+        <!-- Customer Management Sections -->
+        <div id="customer-sections" class="customer-sections">
+            <!-- Customer List Section -->
+            <div id="customer-list" class="customer-section active">
+                <div class="section-header">
+                    <h2><i class="fas fa-users"></i> Customer List</h2>
+                    <p>Manage your customer database and information</p>
+                    <div class="customer-stats">
+                        <span class="stat-item">
+                            <i class="fas fa-user-friends"></i>
+                            <strong>1,240</strong> Total Customers
+                        </span>
+                        <span class="stat-item">
+                            <i class="fas fa-user-plus"></i>
+                            <strong>45</strong> New This Month
+                        </span>
+                        <span class="stat-item">
+                            <i class="fas fa-star"></i>
+                            <strong>4.8</strong> Average Rating
+                        </span>
+                    </div>
+                </div>
+                <div class="customer-filters">
+                    <div class="filter-group">
+                        <input type="text" id="customerSearch" placeholder="Search by name, email, phone...">
+                        <select id="customerFilter">
+                            <option value="">All Customers</option>
+                            <option value="new">New Customers</option>
+                            <option value="regular">Regular Customers</option>
+                            <option value="vip">VIP Customers</option>
+                            <option value="inactive">Inactive</option>
+                        </select>
+                        <button class="btn btn-primary" onclick="addNewCustomer()">
+                            <i class="fas fa-plus"></i> Add Customer
+                        </button>
+                    </div>
+                </div>
+                <div class="customers-table-container">
+                    <table class="customers-table">
+                        <thead>
+                            <tr>
+                                <th>Customer</th>
+                                <th>Contact</th>
+                                <th>Total Orders</th>
+                                <th>Total Spent</th>
+                                <th>Last Order</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <div class="customer-info">
+                                        <img src="https://via.placeholder.com/40x40/00ab23/ffffff?text=TS" alt="Tejas Shelake" class="customer-avatar">
+                                        <div>
+                                            <h4>Tejas Shelake</h4>
+                                            <span class="customer-id">#CUST-001</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="contact-info">
+                                        <p><i class="fas fa-envelope"></i> tejas.shelake@email.com</p>
+                                        <p><i class="fas fa-phone"></i> +91 98765 43210</p>
+                                    </div>
+                                </td>
+                                <td>12</td>
+                                <td>₹15,450</td>
+                                <td>2 days ago</td>
+                                <td><span class="status-badge regular">Regular</span></td>
+                                <td>
+                                    <button class="btn-icon view-btn" title="View Details"><i class="fas fa-eye"></i></button>
+                                    <button class="btn-icon edit-btn" title="Edit"><i class="fas fa-edit"></i></button>
+                                    <button class="btn-icon message-btn" title="Send Message"><i class="fas fa-envelope"></i></button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="customer-info">
+                                        <img src="https://via.placeholder.com/40x40/00ab23/ffffff?text=TS" alt="Tejas Shelake" class="customer-avatar">
+                                        <div>
+                                            <h4>Tejas Shelake</h4>
+                                            <span class="customer-id">#CUST-002</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="contact-info">
+                                        <p><i class="fas fa-envelope"></i> tejas.shelake@email.com</p>
+                                        <p><i class="fas fa-phone"></i> +91 98765 43211</p>
+                                    </div>
+                                </td>
+                                <td>8</td>
+                                <td>₹8,900</td>
+                                <td>1 week ago</td>
+                                <td><span class="status-badge vip">VIP</span></td>
+                                <td>
+                                    <button class="btn-icon view-btn" title="View Details"><i class="fas fa-eye"></i></button>
+                                    <button class="btn-icon edit-btn" title="Edit"><i class="fas fa-edit"></i></button>
+                                    <button class="btn-icon message-btn" title="Send Message"><i class="fas fa-envelope"></i></button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Purchase History Section -->
+            <div id="purchase-history" class="customer-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-shopping-bag"></i> Purchase History</h2>
+                    <p>Track customer purchase patterns and history</p>
+                </div>
+                <div class="purchase-filters">
+                    <div class="filter-group">
+                        <select id="customerSelect">
+                            <option value="">Select Customer</option>
+                            <option value="CUST-001">Tejas Shelake</option>
+                            <option value="CUST-002">Tejas Shelake</option>
+                        </select>
+                        <input type="date" id="dateFrom" placeholder="From Date">
+                        <input type="date" id="dateTo" placeholder="To Date">
+                        <button class="btn btn-outline" onclick="exportPurchaseHistory()">
+                            <i class="fas fa-download"></i> Export
+                        </button>
+                    </div>
+                </div>
+                <div class="purchase-history-list">
+                    <div class="purchase-card">
+                        <div class="purchase-header">
+                            <div class="purchase-info">
+                                <h3>Order #ORD-001</h3>
+                                <p class="customer-name">Tejas Shelake</p>
+                                <p class="purchase-date">December 15, 2024</p>
+                            </div>
+                            <div class="purchase-status">
+                                <span class="status-badge completed">Completed</span>
+                                <span class="purchase-amount">₹2,450</span>
+                            </div>
+                        </div>
+                        <div class="purchase-items">
+                            <div class="purchase-item">
+                                <img src="https://via.placeholder.com/50x50/00ab23/ffffff?text=R" alt="Rose" class="item-image">
+                                <div class="item-details">
+                                    <h4>Red Rose Plant</h4>
+                                    <p>Quantity: 2 | Price: ₹299 each</p>
+                                </div>
+                                <span class="item-total">₹598</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Feedback & Reviews Section -->
+            <div id="feedback-reviews" class="customer-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-star"></i> Feedback & Reviews</h2>
+                    <p>Monitor customer feedback and product reviews</p>
+                    <div class="review-stats">
+                        <span class="stat-item">
+                            <i class="fas fa-star"></i>
+                            <strong>4.8</strong> Average Rating
+                        </span>
+                        <span class="stat-item">
+                            <i class="fas fa-comment"></i>
+                            <strong>156</strong> Total Reviews
+                        </span>
+                        <span class="stat-item">
+                            <i class="fas fa-thumbs-up"></i>
+                            <strong>89%</strong> Positive Feedback
+                        </span>
+                    </div>
+                </div>
+                <div class="reviews-filters">
+                    <div class="filter-group">
+                        <select id="ratingFilter">
+                            <option value="">All Ratings</option>
+                            <option value="5">5 Stars</option>
+                            <option value="4">4 Stars</option>
+                            <option value="3">3 Stars</option>
+                            <option value="2">2 Stars</option>
+                            <option value="1">1 Star</option>
+                        </select>
+                        <select id="productFilter">
+                            <option value="">All Products</option>
+                            <option value="plants">Plants</option>
+                            <option value="seeds">Seeds</option>
+                            <option value="fertilizers">Fertilizers</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="reviews-list">
+                    <div class="review-card">
+                        <div class="review-header">
+                            <div class="reviewer-info">
+                                <img src="https://via.placeholder.com/40x40/00ab23/ffffff?text=TS" alt="Tejas Shelake" class="reviewer-avatar">
+                                <div>
+                                    <h4>Tejas Shelake</h4>
+                                    <p class="review-date">2 days ago</p>
+                                </div>
+                            </div>
+                            <div class="review-rating">
+                                <div class="stars">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <span class="rating-number">5.0</span>
+                            </div>
+                        </div>
+                        <div class="review-content">
+                            <h5>Red Rose Plant</h5>
+                            <p>"Excellent quality plants! The roses arrived in perfect condition and are blooming beautifully. Great packaging and fast delivery. Highly recommended!"</p>
+                        </div>
+                        <div class="review-actions">
+                            <button class="btn btn-sm btn-outline">
+                                <i class="fas fa-reply"></i> Reply
+                            </button>
+                            <button class="btn btn-sm btn-primary">
+                                <i class="fas fa-thumbs-up"></i> Helpful
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Loyalty / Membership Section -->
+            <div id="loyalty-membership" class="customer-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-crown"></i> Loyalty / Membership</h2>
+                    <p>Manage customer loyalty programs and membership tiers</p>
+                    <div class="loyalty-stats">
+                        <span class="stat-item">
+                            <i class="fas fa-crown"></i>
+                            <strong>45</strong> VIP Members
+                        </span>
+                        <span class="stat-item">
+                            <i class="fas fa-gem"></i>
+                            <strong>120</strong> Gold Members
+                        </span>
+                        <span class="stat-item">
+                            <i class="fas fa-coins"></i>
+                            <strong>1,075</strong> Regular Members
+                        </span>
+                    </div>
+                </div>
+                <div class="loyalty-tiers">
+                    <div class="tier-card vip">
+                        <div class="tier-header">
+                            <i class="fas fa-crown"></i>
+                            <h3>VIP Membership</h3>
+                        </div>
+                        <div class="tier-benefits">
+                            <ul>
+                                <li><i class="fas fa-check"></i> 20% discount on all orders</li>
+                                <li><i class="fas fa-check"></i> Free shipping on all orders</li>
+                                <li><i class="fas fa-check"></i> Priority customer support</li>
+                                <li><i class="fas fa-check"></i> Early access to new products</li>
+                                <li><i class="fas fa-check"></i> Exclusive plant care consultations</li>
+                            </ul>
+                        </div>
+                        <div class="tier-requirements">
+                            <p><strong>Requirements:</strong> ₹50,000+ total spending</p>
+                        </div>
+                    </div>
+                    <div class="tier-card gold">
+                        <div class="tier-header">
+                            <i class="fas fa-gem"></i>
+                            <h3>Gold Membership</h3>
+                        </div>
+                        <div class="tier-benefits">
+                            <ul>
+                                <li><i class="fas fa-check"></i> 15% discount on all orders</li>
+                                <li><i class="fas fa-check"></i> Free shipping on orders above ₹1,000</li>
+                                <li><i class="fas fa-check"></i> Priority customer support</li>
+                                <li><i class="fas fa-check"></i> Monthly plant care tips</li>
+                            </ul>
+                        </div>
+                        <div class="tier-requirements">
+                            <p><strong>Requirements:</strong> ₹25,000+ total spending</p>
+                        </div>
+                    </div>
+                    <div class="tier-card regular">
+                        <div class="tier-header">
+                            <i class="fas fa-leaf"></i>
+                            <h3>Regular Membership</h3>
+                        </div>
+                        <div class="tier-benefits">
+                            <ul>
+                                <li><i class="fas fa-check"></i> 10% discount on all orders</li>
+                                <li><i class="fas fa-check"></i> Free shipping on orders above ₹2,000</li>
+                                <li><i class="fas fa-check"></i> Standard customer support</li>
+                                <li><i class="fas fa-check"></i> Weekly plant care newsletter</li>
+                            </ul>
+                        </div>
+                        <div class="tier-requirements">
+                            <p><strong>Requirements:</strong> ₹5,000+ total spending</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Firebase CDN compat SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/10.14.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.0/firebase-analytics-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.0/firebase-firestore-compat.js"></script>
+    <script src="js/firebase.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        authHelpers.guard({ redirectTo: 'login.html' });
+    </script>
+    <script src="js/script.js"></script>
+    <script src="js/customers.js"></script>
+    <script src="js/export-demo.js"></script>
+    <script>
+        // Simple and direct function to switch sections
+        function showCustomerSection(sectionId) {
+            console.log('Switching to section:', sectionId);
+            
+            // Get all sections
+            const customerList = document.getElementById('customer-list');
+            const purchaseHistory = document.getElementById('purchase-history');
+            const feedbackReviews = document.getElementById('feedback-reviews');
+            const loyaltyMembership = document.getElementById('loyalty-membership');
+            
+            // Hide all sections first
+            if (customerList) customerList.style.display = 'none';
+            if (purchaseHistory) purchaseHistory.style.display = 'none';
+            if (feedbackReviews) feedbackReviews.style.display = 'none';
+            if (loyaltyMembership) loyaltyMembership.style.display = 'none';
+            
+            // Show the selected section
+            switch(sectionId) {
+                case 'customer-list':
+                    if (customerList) {
+                        customerList.style.display = 'block';
+                        console.log('Showing Customer List');
+                    }
+                    break;
+                case 'purchase-history':
+                    if (purchaseHistory) {
+                        purchaseHistory.style.display = 'block';
+                        console.log('Showing Purchase History');
+                    }
+                    break;
+                case 'feedback-reviews':
+                    if (feedbackReviews) {
+                        feedbackReviews.style.display = 'block';
+                        console.log('Showing Feedback & Reviews');
+                    }
+                    break;
+                case 'loyalty-membership':
+                    if (loyaltyMembership) {
+                        loyaltyMembership.style.display = 'block';
+                        console.log('Showing Loyalty / Membership');
+                    }
+                    break;
+                default:
+                    console.error('Unknown section:', sectionId);
+            }
+        }
+        
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Customer page loaded');
+            // Show customer list by default
+            showCustomerSection('customer-list');
+        });
+    </script>
+</body>
+</html>

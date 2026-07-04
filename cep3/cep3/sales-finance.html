@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sales & Finance - ShindeNursary Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="header">
+        <div class="header-top">
+            <div class="logo">Shinde<span>Nursary</span></div>
+            <div class="search-section">
+                <div class="search-bar">
+                    <input type="text" placeholder="Search plants, flowers, seeds..." id="searchInput">
+                    <button class="search-btn" id="searchBtn">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="header-icons">
+                <div class="user">
+                    <i class="fas fa-user"></i>
+                    <span>Login</span>
+                </div>
+            </div>
+        </div>
+        <nav class="header-nav">
+            <ul>
+                <li>
+                    <a href="index.html" class="has-dropdown">
+                        <i class="fas fa-warehouse"></i>
+                        Inventory Management
+                    </a>
+                </li>
+                <li>
+                    <a href="index.html" class="has-dropdown">
+                        <i class="fas fa-box"></i>
+                        Orders
+                    </a>
+                </li>
+                <li>
+                    <a href="customers.html" class="has-dropdown">
+                        <i class="fas fa-users"></i>
+                        Customers
+                    </a>
+                </li>
+                <li>
+                    <a href="sales-finance.html" class="has-dropdown active">
+                        <i class="fas fa-chart-line"></i>
+                        Sales & Finance
+                    </a>
+                    <ul class="dropdown">
+                        <li><a href="#daily-sales" onclick="showSalesSection('daily-sales'); return false;">Daily Sales</a></li>
+                        <li><a href="#monthly-sales" onclick="showSalesSection('monthly-sales'); return false;">Monthly Sales</a></li>
+                        <li><a href="#revenue-reports" onclick="showSalesSection('revenue-reports'); return false;">Revenue Reports</a></li>
+                        <li><a href="#expenses-tracking" onclick="showSalesSection('expenses-tracking'); return false;">Expenses Tracking</a></li>
+                        <li><a href="#profit-loss" onclick="showSalesSection('profit-loss'); return false;">Profit & Loss</a></li>
+                    </ul>
+                </li>
+                <li>
+                    <a href="plant-detection.html" class="has-dropdown">
+                        <i class="fas fa-seedling"></i>
+                        Plant Detection
+                    </a>
+                </li>
+                <li>
+                    <a href="suppliers.html" class="has-dropdown">
+                        <i class="fas fa-truck"></i>
+                        Suppliers
+                    </a>
+                </li>
+                <li>
+                    <a href="analytics.html" class="has-dropdown">
+                        <i class="fas fa-chart-pie"></i>
+                        Analytics
+                    </a>
+                </li>
+                <li>
+                    <a href="settings.html">
+                        <i class="fas fa-cog"></i>
+                        Settings
+                    </a>
+                </li>
+                <li>
+                    <a href="#logout">
+                        <i class="fas fa-sign-out-alt"></i>
+                        Logout
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </div>
+
+    <main>
+        <h1>Sales & Finance Management</h1>
+        
+        <!-- Sales & Finance Sections -->
+        <div id="sales-sections" class="sales-sections">
+            <!-- Daily Sales Section -->
+            <div id="daily-sales" class="sales-section active">
+                <div class="section-header">
+                    <h2><i class="fas fa-calendar-day"></i> Daily Sales</h2>
+                    <p>Monitor daily sales performance and trends</p>
+                    <div class="sales-stats">
+                        <span class="stat-item">
+                            <i class="fas fa-rupee-sign"></i>
+                            <strong>₹12,450</strong> Today's Revenue
+                        </span>
+                        <span class="stat-item">
+                            <i class="fas fa-shopping-cart"></i>
+                            <strong>18</strong> Orders Today
+                        </span>
+                        <span class="stat-item">
+                            <i class="fas fa-chart-line"></i>
+                            <strong>+15%</strong> vs Yesterday
+                        </span>
+                    </div>
+                </div>
+                <div class="sales-filters">
+                    <div class="filter-group">
+                        <input type="date" id="dailyDate" value="2024-12-15">
+                        <select id="dailyFilter">
+                            <option value="">All Categories</option>
+                            <option value="plants">Plants</option>
+                            <option value="seeds">Seeds</option>
+                            <option value="fertilizers">Fertilizers</option>
+                        </select>
+                        <button class="btn btn-outline" onclick="exportDailySales()">
+                            <i class="fas fa-download"></i> Export
+                        </button>
+                    </div>
+                </div>
+                <div class="sales-chart-container">
+                    <div class="chart-placeholder">
+                        <i class="fas fa-chart-line"></i>
+                        <h3>Daily Sales Chart</h3>
+                        <p>Revenue trends for the selected date</p>
+                    </div>
+                </div>
+                <div class="daily-sales-list">
+                    <div class="sales-item">
+                        <div class="sales-time">09:30 AM</div>
+                        <div class="sales-details">
+                            <h4>Order #ORD-001</h4>
+                            <p>Tejas Shelake - Red Rose Plant</p>
+                        </div>
+                        <div class="sales-amount">₹2,450</div>
+                    </div>
+                    <div class="sales-item">
+                        <div class="sales-time">11:15 AM</div>
+                        <div class="sales-details">
+                            <h4>Order #ORD-002</h4>
+                            <p>Tejas Shelake - Snake Plant</p>
+                        </div>
+                        <div class="sales-amount">₹1,850</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Monthly Sales Section -->
+            <div id="monthly-sales" class="sales-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-calendar-alt"></i> Monthly Sales</h2>
+                    <p>Analyze monthly sales performance and growth</p>
+                    <div class="sales-stats">
+                        <span class="stat-item">
+                            <i class="fas fa-rupee-sign"></i>
+                            <strong>₹2,45,800</strong> This Month
+                        </span>
+                        <span class="stat-item">
+                            <i class="fas fa-shopping-cart"></i>
+                            <strong>156</strong> Total Orders
+                        </span>
+                        <span class="stat-item">
+                            <i class="fas fa-chart-line"></i>
+                            <strong>+12%</strong> vs Last Month
+                        </span>
+                    </div>
+                </div>
+                <div class="sales-filters">
+                    <div class="filter-group">
+                        <select id="monthSelect">
+                            <option value="2024-12">December 2024</option>
+                            <option value="2024-11">November 2024</option>
+                            <option value="2024-10">October 2024</option>
+                        </select>
+                        <button class="btn btn-outline" onclick="exportMonthlySales()">
+                            <i class="fas fa-download"></i> Export
+                        </button>
+                    </div>
+                </div>
+                <div class="monthly-overview">
+                    <div class="overview-card">
+                        <h3>Top Selling Products</h3>
+                        <div class="product-list">
+                            <div class="product-item">
+                                <span class="product-name">Red Rose Plant</span>
+                                <span class="product-sales">₹45,200</span>
+                            </div>
+                            <div class="product-item">
+                                <span class="product-name">Snake Plant</span>
+                                <span class="product-sales">₹38,500</span>
+                            </div>
+                            <div class="product-item">
+                                <span class="product-name">Organic Fertilizer</span>
+                                <span class="product-sales">₹32,100</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="overview-card">
+                        <h3>Sales by Category</h3>
+                        <div class="category-sales">
+                            <div class="category-item">
+                                <span class="category-name">Plants</span>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 65%"></div>
+                                </div>
+                                <span class="category-percentage">65%</span>
+                            </div>
+                            <div class="category-item">
+                                <span class="category-name">Seeds</span>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 20%"></div>
+                                </div>
+                                <span class="category-percentage">20%</span>
+                            </div>
+                            <div class="category-item">
+                                <span class="category-name">Fertilizers</span>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 15%"></div>
+                                </div>
+                                <span class="category-percentage">15%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Revenue Reports Section -->
+            <div id="revenue-reports" class="sales-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-chart-bar"></i> Revenue Reports</h2>
+                    <p>Comprehensive revenue analysis and reporting</p>
+                </div>
+                <div class="revenue-filters">
+                    <div class="filter-group">
+                        <select id="reportPeriod">
+                            <option value="weekly">Weekly Report</option>
+                            <option value="monthly">Monthly Report</option>
+                            <option value="quarterly">Quarterly Report</option>
+                            <option value="yearly">Yearly Report</option>
+                        </select>
+                        <input type="date" id="reportStartDate">
+                        <input type="date" id="reportEndDate">
+                        <button class="btn btn-primary" onclick="generateReport()">
+                            <i class="fas fa-file-alt"></i> Generate Report
+                        </button>
+                    </div>
+                </div>
+                <div class="revenue-summary">
+                    <div class="summary-card">
+                        <h3>Total Revenue</h3>
+                        <div class="revenue-amount">₹2,45,800</div>
+                        <div class="revenue-change positive">+12% from last period</div>
+                    </div>
+                    <div class="summary-card">
+                        <h3>Average Order Value</h3>
+                        <div class="revenue-amount">₹1,576</div>
+                        <div class="revenue-change positive">+8% from last period</div>
+                    </div>
+                    <div class="summary-card">
+                        <h3>Total Orders</h3>
+                        <div class="revenue-amount">156</div>
+                        <div class="revenue-change positive">+15% from last period</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Expenses Tracking Section -->
+            <div id="expenses-tracking" class="sales-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-receipt"></i> Expenses Tracking</h2>
+                    <p>Monitor and categorize business expenses</p>
+                    <div class="expense-stats">
+                        <span class="stat-item">
+                            <i class="fas fa-rupee-sign"></i>
+                            <strong>₹45,200</strong> This Month
+                        </span>
+                        <span class="stat-item">
+                            <i class="fas fa-chart-line"></i>
+                            <strong>+5%</strong> vs Last Month
+                        </span>
+                    </div>
+                </div>
+                <div class="expense-filters">
+                    <div class="filter-group">
+                        <select id="expenseCategory">
+                            <option value="">All Categories</option>
+                            <option value="inventory">Inventory</option>
+                            <option value="supplies">Supplies</option>
+                            <option value="utilities">Utilities</option>
+                            <option value="marketing">Marketing</option>
+                            <option value="other">Other</option>
+                        </select>
+                        <input type="date" id="expenseStartDate">
+                        <input type="date" id="expenseEndDate">
+                        <button class="btn btn-primary" onclick="addExpense()">
+                            <i class="fas fa-plus"></i> Add Expense
+                        </button>
+                    </div>
+                </div>
+                <div class="expenses-list">
+                    <div class="expense-card">
+                        <div class="expense-header">
+                            <div class="expense-info">
+                                <h4>Plant Inventory Purchase</h4>
+                                <p class="expense-date">December 10, 2024</p>
+                            </div>
+                            <div class="expense-amount">₹15,200</div>
+                        </div>
+                        <div class="expense-details">
+                            <span class="expense-category inventory">Inventory</span>
+                            <span class="expense-vendor">Green Suppliers Ltd.</span>
+                        </div>
+                    </div>
+                    <div class="expense-card">
+                        <div class="expense-header">
+                            <div class="expense-info">
+                                <h4>Electricity Bill</h4>
+                                <p class="expense-date">December 5, 2024</p>
+                            </div>
+                            <div class="expense-amount">₹8,500</div>
+                        </div>
+                        <div class="expense-details">
+                            <span class="expense-category utilities">Utilities</span>
+                            <span class="expense-vendor">State Electricity Board</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Profit & Loss Section -->
+            <div id="profit-loss" class="sales-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-calculator"></i> Profit & Loss</h2>
+                    <p>Comprehensive profit and loss analysis</p>
+                </div>
+                <div class="pl-filters">
+                    <div class="filter-group">
+                        <select id="plPeriod">
+                            <option value="monthly">This Month</option>
+                            <option value="quarterly">This Quarter</option>
+                            <option value="yearly">This Year</option>
+                        </select>
+                        <button class="btn btn-outline" onclick="exportPL()">
+                            <i class="fas fa-download"></i> Export P&L
+                        </button>
+                    </div>
+                </div>
+                <div class="pl-summary">
+                    <div class="pl-card revenue">
+                        <h3>Total Revenue</h3>
+                        <div class="pl-amount">₹2,45,800</div>
+                    </div>
+                    <div class="pl-card expenses">
+                        <h3>Total Expenses</h3>
+                        <div class="pl-amount">₹45,200</div>
+                    </div>
+                    <div class="pl-card profit">
+                        <h3>Net Profit</h3>
+                        <div class="pl-amount">₹2,00,600</div>
+                        <div class="profit-margin">81.6% Margin</div>
+                    </div>
+                </div>
+                <div class="pl-breakdown">
+                    <div class="breakdown-section">
+                        <h3>Revenue Breakdown</h3>
+                        <div class="breakdown-item">
+                            <span>Plant Sales</span>
+                            <span>₹1,59,770</span>
+                        </div>
+                        <div class="breakdown-item">
+                            <span>Seed Sales</span>
+                            <span>₹49,160</span>
+                        </div>
+                        <div class="breakdown-item">
+                            <span>Fertilizer Sales</span>
+                            <span>₹36,870</span>
+                        </div>
+                    </div>
+                    <div class="breakdown-section">
+                        <h3>Expense Breakdown</h3>
+                        <div class="breakdown-item">
+                            <span>Inventory Costs</span>
+                            <span>₹15,200</span>
+                        </div>
+                        <div class="breakdown-item">
+                            <span>Utilities</span>
+                            <span>₹8,500</span>
+                        </div>
+                        <div class="breakdown-item">
+                            <span>Marketing</span>
+                            <span>₹12,000</span>
+                        </div>
+                        <div class="breakdown-item">
+                            <span>Other Expenses</span>
+                            <span>₹9,500</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/script.js"></script>
+    <script src="js/sales-finance.js"></script>
+</body>
+</html>

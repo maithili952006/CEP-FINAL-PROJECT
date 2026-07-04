@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Best-Selling Plants - Nursery Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="header">
+        <div class="header-top">
+            <div class="logo"><a href="index.html" style="text-decoration: none; color: inherit;">Shinde<span>Nursary</span></a></div>
+            <div class="header-icons">
+                <a href="landing.html" class="user" style="text-decoration: none; color: inherit;">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </a>
+            </div>
+        </div>
+    </div>
+    <main>
+        <div class="analytics-section" style="display: block;">
+            <div class="section-header">
+                <div class="section-header-content">
+                    <h2><i class="fas fa-star"></i> Best-Selling Plants</h2>
+                    <p>See which plants are your top performers.</p>
+                </div>
+                <a href="dashboard.html" class="btn btn-outline back-to-dashboard">
+                    <i class="fas fa-arrow-left"></i> Back to Dashboard
+                </a>
+            </div>
+            <div class="stock-table-container">
+                <table class="stock-table">
+                    <thead>
+                        <tr>
+                            <th>Image</th>
+                            <th>Name</th>
+                            <th>Category</th>
+                            <th>Total Sold</th>
+                            <th>Total Revenue</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><img src="https://via.placeholder.com/50x50/00ab23/ffffff?text=R" alt="Rose" class="plant-thumb"></td>
+                            <td>Red Rose</td>
+                            <td><span class="category-badge outdoor">Outdoor</span></td>
+                            <td>150</td>
+                            <td>₹44,850</td>
+                        </tr>
+                        <tr>
+                            <td><img src="https://via.placeholder.com/50x50/00ab23/ffffff?text=S" alt="Snake Plant" class="plant-thumb"></td>
+                            <td>Snake Plant</td>
+                            <td><span class="category-badge indoor">Indoor</span></td>
+                            <td>95</td>
+                            <td>₹42,750</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+    <script src="js/script.js"></script>
+</body>
+</html>

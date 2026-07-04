@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orders - ShindeNursary Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="header">
+        <div class="header-top">
+            <div class="logo">Shinde<span>Nursary</span></div>
+            <div class="search-section">
+                <div class="search-bar">
+                    <input type="text" placeholder="Search plants, flowers, seeds..." id="searchInput">
+                    <button class="search-btn" id="searchBtn">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="header-icons">
+                <div class="user">
+                    <i class="fas fa-user"></i>
+                    <span>Login</span>
+                </div>
+            </div>
+        </div>
+        <nav class="header-nav">
+            <ul>
+                <li>
+                    <a href="inventory-management.html" class="has-dropdown">
+                        <i class="fas fa-warehouse"></i>
+                        Inventory Management
+                    </a>
+                </li>
+                <li>
+                    <a href="orders.html" class="has-dropdown active">
+                        <i class="fas fa-box"></i>
+                        Orders
+                    </a>
+                    <ul class="dropdown">
+                        <li><a href="#new-orders" onclick="showOrdersSection('new-orders'); return false;">New Orders</a></li>
+                        <li><a href="#pending-orders" onclick="showOrdersSection('pending-orders'); return false;">Pending Orders</a></li>
+                        <li><a href="#completed-orders" onclick="showOrdersSection('completed-orders'); return false;">Completed Orders</a></li>
+                        <li><a href="#cancelled-orders" onclick="showOrdersSection('cancelled-orders'); return false;">Cancelled/Returned Orders</a></li>
+                        <li><a href="#invoices-billing" onclick="showOrdersSection('invoices-billing'); return false;">Invoices / Billing</a></li>
+                    </ul>
+                </li>
+                <li>
+                    <a href="customers.html" class="has-dropdown">
+                        <i class="fas fa-users"></i>
+                        Customers
+                    </a>
+                </li>
+                <li>
+                    <a href="sales-finance.html" class="has-dropdown">
+                        <i class="fas fa-chart-line"></i>
+                        Sales & Finance
+                    </a>
+                </li>
+                <li>
+                    <a href="plant-detection.html" class="has-dropdown">
+                        <i class="fas fa-seedling"></i>
+                        Plant Detection
+                    </a>
+                </li>
+                <li>
+                    <a href="suppliers.html" class="has-dropdown">
+                        <i class="fas fa-truck"></i>
+                        Suppliers
+                    </a>
+                </li>
+                <li>
+                    <a href="analytics.html" class="has-dropdown">
+                        <i class="fas fa-chart-pie"></i>
+                        Analytics
+                    </a>
+                </li>
+                <li>
+                    <a href="settings.html">
+                        <i class="fas fa-cog"></i>
+                        Settings
+                    </a>
+                </li>
+                <li>
+                    <a href="#logout">
+                        <i class="fas fa-sign-out-alt"></i>
+                        Logout
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </div>
+
+    <main>
+        <h1>Order Management</h1>
+        
+        <!-- Orders Management Sections -->
+        <div id="orders-sections" class="orders-sections">
+            <!-- New Orders Section -->
+            <div id="new-orders" class="orders-section active">
+                <div class="section-header">
+                    <h2><i class="fas fa-shopping-cart"></i> New Orders</h2>
+                    <p>Recently placed orders waiting for processing</p>
+                    <div class="order-stats">
+                        <span class="stat-item">
+                            <i class="fas fa-clock"></i>
+                            <strong>12</strong> New Orders
+                        </span>
+                        <span class="stat-item">
+                            <i class="fas fa-rupee-sign"></i>
+                            <strong>₹45,250</strong> Total Value
+                        </span>
+                    </div>
+                </div>
+                <div class="orders-filters">
+                    <div class="filter-group">
+                        <input type="text" id="newOrdersSearch" placeholder="Search by order ID, customer name...">
+                        <select id="newOrdersFilter">
+                            <option value="">All Orders</option>
+                            <option value="today">Today</option>
+                            <option value="yesterday">Yesterday</option>
+                            <option value="week">This Week</option>
+                        </select>
+                        <button class="btn btn-primary" onclick="processSelectedOrders()">
+                            <i class="fas fa-check"></i> Process Selected
+                        </button>
+                    </div>
+                </div>
+                <div class="orders-list">
+                    <div class="order-card new-order" data-order-id="ORD-001">
+                        <div class="order-header">
+                            <div class="order-info">
+                                <h3>Order #ORD-001</h3>
+                                <p class="customer-name">Tejas Shelake</p>
+                                <p class="order-time">2 hours ago</p>
+                            </div>
+                            <div class="order-status">
+                                <span class="status-badge new">New</span>
+                                <span class="order-value">₹2,450</span>
+                            </div>
+                        </div>
+                        <div class="order-items">
+                            <div class="order-item">
+                                <img src="https://via.placeholder.com/60x60/00ab23/ffffff?text=R" alt="Rose" class="item-image">
+                                <div class="item-details">
+                                    <h4>Red Rose Plant</h4>
+                                    <p>Quantity: 2 | Price: ₹299 each</p>
+                                </div>
+                                <span class="item-total">₹598</span>
+                            </div>
+                            <div class="order-item">
+                                <img src="https://via.placeholder.com/60x60/00ab23/ffffff?text=F" alt="Fertilizer" class="item-image">
+                                <div class="item-details">
+                                    <h4>Organic Fertilizer</h4>
+                                    <p>Quantity: 1 | Price: ₹850</p>
+                                </div>
+                                <span class="item-total">₹850</span>
+                            </div>
+                        </div>
+                        <div class="order-actions">
+                            <button class="btn btn-sm btn-outline" onclick="viewOrderDetails('ORD-001')">
+                                <i class="fas fa-eye"></i> View Details
+                            </button>
+                            <button class="btn btn-sm btn-primary" onclick="processOrder('ORD-001')">
+                                <i class="fas fa-check"></i> Process Order
+                            </button>
+                            <button class="btn btn-sm btn-secondary" onclick="cancelOrder('ORD-001')">
+                                <i class="fas fa-times"></i> Cancel
+                            </button>
+                        </div>
+                        <div class="order-checkbox">
+                            <input type="checkbox" class="order-select" value="ORD-001">
+                        </div>
+                    </div>
+
+                    <div class="order-card new-order" data-order-id="ORD-002">
+                        <div class="order-header">
+                            <div class="order-info">
+                                <h3>Order #ORD-002</h3>
+                                <p class="customer-name">Tejas Shelake</p>
+                                <p class="order-time">4 hours ago</p>
+                            </div>
+                            <div class="order-status">
+                                <span class="status-badge new">New</span>
+                                <span class="order-value">₹1,850</span>
+                            </div>
+                        </div>
+                        <div class="order-items">
+                            <div class="order-item">
+                                <img src="https://via.placeholder.com/60x60/00ab23/ffffff?text=S" alt="Snake Plant" class="item-image">
+                                <div class="item-details">
+                                    <h4>Snake Plant</h4>
+                                    <p>Quantity: 1 | Price: ₹450</p>
+                                </div>
+                                <span class="item-total">₹450</span>
+                            </div>
+                            <div class="order-item">
+                                <img src="https://via.placeholder.com/60x60/00ab23/ffffff?text=P" alt="Pot" class="item-image">
+                                <div class="item-details">
+                                    <h4>Ceramic Pot</h4>
+                                    <p>Quantity: 1 | Price: ₹400</p>
+                                </div>
+                                <span class="item-total">₹400</span>
+                            </div>
+                        </div>
+                        <div class="order-actions">
+                            <button class="btn btn-sm btn-outline" onclick="viewOrderDetails('ORD-002')">
+                                <i class="fas fa-eye"></i> View Details
+                            </button>
+                            <button class="btn btn-sm btn-primary" onclick="processOrder('ORD-002')">
+                                <i class="fas fa-check"></i> Process Order
+                            </button>
+                            <button class="btn btn-sm btn-secondary" onclick="cancelOrder('ORD-002')">
+                                <i class="fas fa-times"></i> Cancel
+                            </button>
+                        </div>
+                        <div class="order-checkbox">
+                            <input type="checkbox" class="order-select" value="ORD-002">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pending Orders Section -->
+            <div id="pending-orders" class="orders-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-clock"></i> Pending Orders</h2>
+                    <p>Orders not yet delivered or completed</p>
+                    <div class="order-stats">
+                        <span class="stat-item">
+                            <i class="fas fa-truck"></i>
+                            <strong>8</strong> In Transit
+                        </span>
+                        <span class="stat-item">
+                            <i class="fas fa-box"></i>
+                            <strong>5</strong> Ready for Delivery
+                        </span>
+                    </div>
+                </div>
+                <div class="orders-filters">
+                    <div class="filter-group">
+                        <input type="text" id="pendingOrdersSearch" placeholder="Search orders...">
+                        <select id="pendingOrdersFilter">
+                            <option value="">All Status</option>
+                            <option value="processing">Processing</option>
+                            <option value="packed">Packed</option>
+                            <option value="shipped">Shipped</option>
+                            <option value="out-for-delivery">Out for Delivery</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="orders-list">
+                    <div class="order-card pending-order" data-order-id="ORD-003">
+                        <div class="order-header">
+                            <div class="order-info">
+                                <h3>Order #ORD-003</h3>
+                                <p class="customer-name">Tejas Shelake</p>
+                                <p class="order-time">1 day ago</p>
+                            </div>
+                            <div class="order-status">
+                                <span class="status-badge processing">Processing</span>
+                                <span class="order-value">₹3,200</span>
+                            </div>
+                        </div>
+                        <div class="order-tracking">
+                            <div class="tracking-step completed">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Order Placed</span>
+                            </div>
+                            <div class="tracking-step active">
+                                <i class="fas fa-cog"></i>
+                                <span>Processing</span>
+                            </div>
+                            <div class="tracking-step">
+                                <i class="fas fa-box"></i>
+                                <span>Packed</span>
+                            </div>
+                            <div class="tracking-step">
+                                <i class="fas fa-truck"></i>
+                                <span>Shipped</span>
+                            </div>
+                            <div class="tracking-step">
+                                <i class="fas fa-home"></i>
+                                <span>Delivered</span>
+                            </div>
+                        </div>
+                        <div class="order-actions">
+                            <button class="btn btn-sm btn-outline" onclick="viewOrderDetails('ORD-003')">
+                                <i class="fas fa-eye"></i> View Details
+                            </button>
+                            <button class="btn btn-sm btn-primary" onclick="updateOrderStatus('ORD-003', 'packed')">
+                                <i class="fas fa-box"></i> Mark as Packed
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="order-card pending-order" data-order-id="ORD-004">
+                        <div class="order-header">
+                            <div class="order-info">
+                                <h3>Order #ORD-004</h3>
+                                <p class="customer-name">Tejas Shelake</p>
+                                <p class="order-time">2 days ago</p>
+                            </div>
+                            <div class="order-status">
+                                <span class="status-badge shipped">Shipped</span>
+                                <span class="order-value">₹1,650</span>
+                            </div>
+                        </div>
+                        <div class="order-tracking">
+                            <div class="tracking-step completed">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Order Placed</span>
+                            </div>
+                            <div class="tracking-step completed">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Processing</span>
+                            </div>
+                            <div class="tracking-step completed">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Packed</span>
+                            </div>
+                            <div class="tracking-step active">
+                                <i class="fas fa-truck"></i>
+                                <span>Shipped</span>
+                            </div>
+                            <div class="tracking-step">
+                                <i class="fas fa-home"></i>
+                                <span>Delivered</span>
+                            </div>
+                        </div>
+                        <div class="order-actions">
+                            <button class="btn btn-sm btn-outline" onclick="viewOrderDetails('ORD-004')">
+                                <i class="fas fa-eye"></i> View Details
+                            </button>
+                            <button class="btn btn-sm btn-success" onclick="updateOrderStatus('ORD-004', 'delivered')">
+                                <i class="fas fa-home"></i> Mark as Delivered
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Completed Orders Section -->
+            <div id="completed-orders" class="orders-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-check-circle"></i> Completed Orders</h2>
+                    <p>Orders successfully delivered and paid</p>
+                    <div class="order-stats">
+                        <span class="stat-item">
+                            <i class="fas fa-check"></i>
+                            <strong>156</strong> Completed
+                        </span>
+                        <span class="stat-item">
+                            <i class="fas fa-rupee-sign"></i>
+                            <strong>₹2,45,800</strong> Total Revenue
+                        </span>
+                    </div>
+                </div>
+                <div class="orders-filters">
+                    <div class="filter-group">
+                        <input type="text" id="completedOrdersSearch" placeholder="Search orders...">
+                        <select id="completedOrdersFilter">
+                            <option value="">All Time</option>
+                            <option value="today">Today</option>
+                            <option value="week">This Week</option>
+                            <option value="month">This Month</option>
+                        </select>
+                        <button class="btn btn-outline" onclick="exportCompletedOrders()">
+                            <i class="fas fa-download"></i> Export
+                        </button>
+                    </div>
+                </div>
+                <div class="orders-list">
+                    <div class="order-card completed-order" data-order-id="ORD-005">
+                        <div class="order-header">
+                            <div class="order-info">
+                                <h3>Order #ORD-005</h3>
+                                <p class="customer-name">Tejas Shelake</p>
+                                <p class="order-time">3 days ago</p>
+                            </div>
+                            <div class="order-status">
+                                <span class="status-badge completed">Completed</span>
+                                <span class="order-value">₹2,800</span>
+                            </div>
+                        </div>
+                        <div class="order-summary">
+                            <div class="summary-item">
+                                <i class="fas fa-calendar"></i>
+                                <span>Delivered: 2 days ago</span>
+                            </div>
+                            <div class="summary-item">
+                                <i class="fas fa-star"></i>
+                                <span>Rating: 5.0</span>
+                            </div>
+                            <div class="summary-item">
+                                <i class="fas fa-comment"></i>
+                                <span>Review: "Excellent quality plants!"</span>
+                            </div>
+                        </div>
+                        <div class="order-actions">
+                            <button class="btn btn-sm btn-outline" onclick="viewOrderDetails('ORD-005')">
+                                <i class="fas fa-eye"></i> View Details
+                            </button>
+                            <button class="btn btn-sm btn-primary" onclick="generateInvoice('ORD-005')">
+                                <i class="fas fa-file-invoice"></i> Generate Invoice
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cancelled/Returned Orders Section -->
+            <div id="cancelled-orders" class="orders-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-times-circle"></i> Cancelled/Returned Orders</h2>
+                    <p>Orders cancelled by customer or returned</p>
+                    <div class="order-stats">
+                        <span class="stat-item">
+                            <i class="fas fa-ban"></i>
+                            <strong>8</strong> Cancelled
+                        </span>
+                        <span class="stat-item">
+                            <i class="fas fa-undo"></i>
+                            <strong>3</strong> Returned
+                        </span>
+                    </div>
+                </div>
+                <div class="orders-filters">
+                    <div class="filter-group">
+                        <input type="text" id="cancelledOrdersSearch" placeholder="Search orders...">
+                        <select id="cancelledOrdersFilter">
+                            <option value="">All Types</option>
+                            <option value="cancelled">Cancelled</option>
+                            <option value="returned">Returned</option>
+                            <option value="refunded">Refunded</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="orders-list">
+                    <div class="order-card cancelled-order" data-order-id="ORD-006">
+                        <div class="order-header">
+                            <div class="order-info">
+                                <h3>Order #ORD-006</h3>
+                                <p class="customer-name">Tejas Shelake</p>
+                                <p class="order-time">5 days ago</p>
+                            </div>
+                            <div class="order-status">
+                                <span class="status-badge cancelled">Cancelled</span>
+                                <span class="order-value">₹1,200</span>
+                            </div>
+                        </div>
+                        <div class="cancellation-details">
+                            <div class="detail-item">
+                                <i class="fas fa-calendar-times"></i>
+                                <span>Cancelled: 3 days ago</span>
+                            </div>
+                            <div class="detail-item">
+                                <i class="fas fa-user"></i>
+                                <span>Reason: Customer request</span>
+                            </div>
+                            <div class="detail-item">
+                                <i class="fas fa-rupee-sign"></i>
+                                <span>Refund Status: Processed</span>
+                            </div>
+                        </div>
+                        <div class="order-actions">
+                            <button class="btn btn-sm btn-outline" onclick="viewOrderDetails('ORD-006')">
+                                <i class="fas fa-eye"></i> View Details
+                            </button>
+                            <button class="btn btn-sm btn-secondary" onclick="viewRefundDetails('ORD-006')">
+                                <i class="fas fa-receipt"></i> Refund Details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Invoices/Billing Section -->
+            <div id="invoices-billing" class="orders-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-file-invoice"></i> Invoices & Billing</h2>
+                    <p>Generate and manage bills for orders</p>
+                    <div class="order-stats">
+                        <span class="stat-item">
+                            <i class="fas fa-file-invoice"></i>
+                            <strong>142</strong> Invoices Generated
+                        </span>
+                        <span class="stat-item">
+                            <i class="fas fa-rupee-sign"></i>
+                            <strong>₹2,12,500</strong> Total Billed
+                        </span>
+                    </div>
+                </div>
+                <div class="billing-controls">
+                    <div class="control-group">
+                        <button class="btn btn-primary" onclick="generateNewInvoice()">
+                            <i class="fas fa-plus"></i> Generate New Invoice
+                        </button>
+                        <button class="btn btn-outline" onclick="bulkGenerateInvoices()">
+                            <i class="fas fa-file-export"></i> Bulk Generate
+                        </button>
+                        <button class="btn btn-outline" onclick="exportInvoices()">
+                            <i class="fas fa-download"></i> Export Invoices
+                        </button>
+                    </div>
+                    <div class="filter-group">
+                        <input type="text" id="invoicesSearch" placeholder="Search invoices...">
+                        <select id="invoicesFilter">
+                            <option value="">All Status</option>
+                            <option value="paid">Paid</option>
+                            <option value="pending">Pending</option>
+                            <option value="overdue">Overdue</option>
+                        </select>
+                        <input type="date" id="dateFrom" placeholder="From Date">
+                        <input type="date" id="dateTo" placeholder="To Date">
+                    </div>
+                </div>
+                <div class="invoices-list">
+                    <div class="invoice-card" data-invoice-id="INV-001">
+                        <div class="invoice-header">
+                            <div class="invoice-info">
+                                <h3>Invoice #INV-001</h3>
+                                <p class="customer-name">Tejas Shelake</p>
+                                <p class="invoice-date">Generated: 2 days ago</p>
+                            </div>
+                            <div class="invoice-status">
+                                <span class="status-badge paid">Paid</span>
+                                <span class="invoice-amount">₹2,450</span>
+                            </div>
+                        </div>
+                        <div class="invoice-details">
+                            <div class="detail-row">
+                                <span>Order ID:</span>
+                                <span>ORD-001</span>
+                            </div>
+                            <div class="detail-row">
+                                <span>Due Date:</span>
+                                <span>15 days from generation</span>
+                            </div>
+                            <div class="detail-row">
+                                <span>Payment Method:</span>
+                                <span>UPI</span>
+                            </div>
+                        </div>
+                        <div class="invoice-actions">
+                            <button class="btn btn-sm btn-outline" onclick="viewInvoice('INV-001')">
+                                <i class="fas fa-eye"></i> View
+                            </button>
+                            <button class="btn btn-sm btn-primary" onclick="downloadInvoice('INV-001')">
+                                <i class="fas fa-download"></i> Download
+                            </button>
+                            <button class="btn btn-sm btn-success" onclick="sendInvoice('INV-001')">
+                                <i class="fas fa-paper-plane"></i> Send
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="invoice-card" data-invoice-id="INV-002">
+                        <div class="invoice-header">
+                            <div class="invoice-info">
+                                <h3>Invoice #INV-002</h3>
+                                <p class="customer-name">Tejas Shelake</p>
+                                <p class="invoice-date">Generated: 1 day ago</p>
+                            </div>
+                            <div class="invoice-status">
+                                <span class="status-badge pending">Pending</span>
+                                <span class="invoice-amount">₹1,850</span>
+                            </div>
+                        </div>
+                        <div class="invoice-details">
+                            <div class="detail-row">
+                                <span>Order ID:</span>
+                                <span>ORD-002</span>
+                            </div>
+                            <div class="detail-row">
+                                <span>Due Date:</span>
+                                <span>14 days from generation</span>
+                            </div>
+                            <div class="detail-row">
+                                <span>Payment Method:</span>
+                                <span>Not specified</span>
+                            </div>
+                        </div>
+                        <div class="invoice-actions">
+                            <button class="btn btn-sm btn-outline" onclick="viewInvoice('INV-002')">
+                                <i class="fas fa-eye"></i> View
+                            </button>
+                            <button class="btn btn-sm btn-primary" onclick="downloadInvoice('INV-002')">
+                                <i class="fas fa-download"></i> Download
+                            </button>
+                            <button class="btn btn-sm btn-warning" onclick="markAsPaid('INV-002')">
+                                <i class="fas fa-check"></i> Mark as Paid
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Firebase CDN compat SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/10.14.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.0/firebase-analytics-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.0/firebase-firestore-compat.js"></script>
+    <script src="js/firebase.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        authHelpers.guard({ redirectTo: 'login.html' });
+    </script>
+    <script src="js/script.js"></script>
+    <script src="js/orders.js"></script>
+    <script src="js/export-demo.js"></script>
+</body>
+</html>
+
